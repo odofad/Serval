@@ -16,7 +16,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Optional fallback only if a tool cannot be packaged for apt: snap or flatpak.
 - Use Ubuntu packages wherever possible (sway, waybar, pipewire, wireplumber, network-manager, ffmpeg, rsync, sqlite, mesa-vulkan-drivers, etc.).
 - Package the suite tools (magvault, magplay, stix, and any Serval-specific helpers) in the existing **odofad/stable** PPA.
-- Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo): fork them into the odofad org, test the source, then package the tested forks into the odofad/stable PPA.
+- Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo, bottom): fork them into the odofad org, test the source, then package the tested forks into the odofad/stable PPA.
 
 ## Bars
 
@@ -37,8 +37,9 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
   7. A — Audio (wiremix)
   8. I — Photos (sriv)
   9. P — Video (MagPlay)
-  10. C — Settings
-  11. ? — Help
+  10. R — Resources (bottom)
+  11. C — Settings
+  12. ? — Help
 - Click launches the tool. Tooltip shows the full name.
 - Same actions as the Super+ keybinds.
 
@@ -72,6 +73,7 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
 | Photo viewer | sriv | Rust, winit + wgpu, native Wayland, GPU-accelerated, vim-style keys, thumbnail grid. https://github.com/dllu/sriv |
 | Text editor | notepad | Simple graphical editor (Rust + egui). Used for config files. https://github.com/MarketKernel/notepad |
 | File manager | rodeo | Dual-pane Rust TUI, Apache-2.0, Norton/MC inspired with Vim-style keys. https://github.com/lordgreg/rodeo |
+| Resource monitor | bottom (btm) | Rust TUI system monitor with graphs. MIT. https://github.com/ClementTsang/bottom |
 | Settings | Config file list | A small launcher that shows the relevant config files and opens the chosen one in notepad. |
 | Proxy encode | VA-API for now | Keep until Vulkan video encode is stable and reliable on the AMD cards. Then migrate and drop VA-API. |
 | Network | Nexus | Rust TUI for NetworkManager. Keyboard-first, D-Bus direct, Wayland-friendly. https://github.com/CPT-Dawn/Nexus |
@@ -85,6 +87,7 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
 - sriv (photo viewer)
 - notepad (for configs)
 - rodeo (file manager)
+- bottom (resource monitor)
 - Vitalstatistix
 - Terminal
 - Firefox (for web UIs)
@@ -99,7 +102,7 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
 - Sway config that starts a usable session.
 - Spots (waybar left) + top bar (workspaces, clock, widgets).
 - PipeWire working for sound.
-- Nexus, wiremix, sriv, notepad, and rodeo available.
+- Nexus, wiremix, sriv, notepad, rodeo, and bottom available.
 - MagPlay wrapper for direct open.
 - Settings launcher that opens configs in notepad.
 - Clipboard working.
