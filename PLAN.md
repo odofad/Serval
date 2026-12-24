@@ -14,7 +14,8 @@ Light desktop session for management machines and Magvault dedicated clients.
 | Piece | Choice | Notes |
 |-------|--------|-------|
 | Compositor | Sway | Wayland only. No XWayland unless forced later. |
-| Dock / sidebar | Spots (waybar) | The dock is called Spots. Styled to cover basic Ubuntu dock workflow. Launchers for tools. |
+| Dock / sidebar | Spots (waybar left) | Left dock called Spots. Launchers for tools. |
+| Top bar | waybar top | Workspace tabs on the left of the top bar. Clock, volume, network, tray on the right. Same bar, Ubuntu-style. |
 | Sound | PipeWire + WirePlumber | Native only. No pipewire-pulse. |
 | Audio mixer | wiremix | Rust TUI mixer for PipeWire. Volumes, routing, devices. Apache-2.0/MIT. https://github.com/tsowell/wiremix |
 | Video player | MagPlay | Existing Rust frame-accurate player. Needs a thin wrapper so it can open a file directly from the desktop. |
@@ -46,7 +47,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 **Phase 0 – Skeleton**
 - Minimal package list.
 - Sway config that starts a usable session.
-- Spots (waybar) config with basic sidebar look and launchers.
+- Spots (waybar left) + top bar (workspaces, clock, widgets).
 - PipeWire working for sound.
 - Nexus, wiremix, sriv, and notepad available.
 - MagPlay wrapper for direct open.
