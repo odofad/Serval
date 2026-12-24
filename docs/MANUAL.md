@@ -73,7 +73,7 @@ You can also click the numbers on the top bar.
 ### Help
 | Shortcut | Action |
 |----------|--------|
-| Super+? | Open this manual |
+| F1 | Open this manual |
 
 ## Tools
 
