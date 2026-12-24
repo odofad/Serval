@@ -13,7 +13,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 
 - Use Ubuntu packages wherever possible (sway, waybar, pipewire, wireplumber, network-manager, ffmpeg, rsync, sqlite, mesa-vulkan-drivers, etc.).
 - Package the suite tools (magvault, magplay, stix, and any Serval-specific helpers) in the existing **odofad/stable** PPA.
-- Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo) are installed via `cargo install` for now, or later packaged into the same PPA if they stabilise.
+- Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo): fork them into the odofad org, test the source, then package the tested forks into the odofad/stable PPA. No direct cargo install of upstream in production.
 
 ## Core components
 
@@ -70,6 +70,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Note the Vulkan video migration point.
 
 **Phase 3 – Packaging**
+- Fork the third-party tools, test the source, package the tested forks into odofad/stable.
 - Meta-package or install script that pulls Ubuntu packages + the odofad/stable PPA and installs the Serval configs.
 - Keep it reversible.
 
