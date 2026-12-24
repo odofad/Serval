@@ -56,6 +56,7 @@ bindsym $mod+r exec $term -e btm
 bindsym $mod+o exec $term -e essh
 bindsym $mod+comma exec settings
 bindsym $mod+f exec firefox
+bindsym $mod+t exec thunderbird
 bindsym $mod+e exec $term -e rodeo
 bindsym F1 exec foot -e less /usr/share/doc/serval/MANUAL.md
 
@@ -70,5 +71,6 @@ bar {
 
 # Floating for some tools if needed
 for_window [app_id="firefox"] floating disable
+for_window [app_id="thunderbird"] floating disable
 
 include /etc/sway/config.d/*
