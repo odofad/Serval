@@ -1,89 +1,113 @@
-{
-    "layer": "top",
-    "position": "left",
-    "width": 48,
-    "spacing": 4,
-    "modules-left": [
-        "sway/workspaces",
-        "custom/magvault",
-        "custom/stix",
-        "custom/files",
-        "custom/term",
-        "custom/firefox",
-        "custom/network",
-        "custom/audio",
-        "custom/photos",
-        "custom/video",
-        "custom/settings"
-    ],
-    "modules-right": [
-        "pulseaudio",
-        "clock",
-        "tray"
-    ],
-    "sway/workspaces": {
-        "disable-scroll": true,
-        "all-outputs": true,
-        "format": "{name}"
+[
+    {
+        "layer": "top",
+        "position": "left",
+        "width": 48,
+        "spacing": 4,
+        "modules-left": [
+            "custom/magvault",
+            "custom/stix",
+            "custom/files",
+            "custom/term",
+            "custom/firefox",
+            "custom/network",
+            "custom/audio",
+            "custom/photos",
+            "custom/video",
+            "custom/settings"
+        ],
+        "custom/magvault": {
+            "format": "M",
+            "tooltip": "Magvault",
+            "on-click": "foot -e magvault"
+        },
+        "custom/stix": {
+            "format": "S",
+            "tooltip": "Vitalstatistix",
+            "on-click": "foot -e stix"
+        },
+        "custom/files": {
+            "format": "F",
+            "tooltip": "Files",
+            "on-click": "foot -e mc"
+        },
+        "custom/term": {
+            "format": "T",
+            "tooltip": "Terminal",
+            "on-click": "foot"
+        },
+        "custom/firefox": {
+            "format": "W",
+            "tooltip": "Firefox",
+            "on-click": "firefox"
+        },
+        "custom/network": {
+            "format": "N",
+            "tooltip": "Network (Nexus)",
+            "on-click": "foot -e nexus"
+        },
+        "custom/audio": {
+            "format": "A",
+            "tooltip": "Audio (wiremix)",
+            "on-click": "foot -e wiremix"
+        },
+        "custom/photos": {
+            "format": "I",
+            "tooltip": "Photos (sriv)",
+            "on-click": "sriv"
+        },
+        "custom/video": {
+            "format": "P",
+            "tooltip": "Video (MagPlay)",
+            "on-click": "magplay-wrapper"
+        },
+        "custom/settings": {
+            "format": "C",
+            "tooltip": "Settings",
+            "on-click": "settings"
+        }
     },
-    "custom/magvault": {
-        "format": "M",
-        "tooltip": "Magvault",
-        "on-click": "foot -e magvault"
-    },
-    "custom/stix": {
-        "format": "S",
-        "tooltip": "Vitalstatistix",
-        "on-click": "foot -e stix"
-    },
-    "custom/files": {
-        "format": "F",
-        "tooltip": "Files",
-        "on-click": "foot -e mc"
-    },
-    "custom/term": {
-        "format": "T",
-        "tooltip": "Terminal",
-        "on-click": "foot"
-    },
-    "custom/firefox": {
-        "format": "W",
-        "tooltip": "Firefox",
-        "on-click": "firefox"
-    },
-    "custom/network": {
-        "format": "N",
-        "tooltip": "Network (Nexus)",
-        "on-click": "foot -e nexus"
-    },
-    "custom/audio": {
-        "format": "A",
-        "tooltip": "Audio (wiremix)",
-        "on-click": "foot -e wiremix"
-    },
-    "custom/photos": {
-        "format": "I",
-        "tooltip": "Photos (sriv)",
-        "on-click": "sriv"
-    },
-    "custom/video": {
-        "format": "P",
-        "tooltip": "Video (MagPlay)",
-        "on-click": "magplay-wrapper"
-    },
-    "custom/settings": {
-        "format": "C",
-        "tooltip": "Settings",
-        "on-click": "settings"
-    },
-    "pulseaudio": {
-        "format": "{icon}",
-        "format-muted": "M",
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "tooltip-format": "{volume}%"
-    },
-    "clock": {
-        "format": "{:%H\n%M}",
-        "tooltip-format": "{:%Y-%m-%d %H:%M}"
+    {
+        "layer": "top",
+        "position": "top",
+        "height": 32,
+        "spacing": 8,
+        "modules-left": [
+            "sway/workspaces"
+        ],
+        "modules-right": [
+            "pulseaudio",
+            "network",
+            "tray",
+            "clock"
+        ],
+        "sway/workspaces": {
+            "disable-scroll": true,
+            "all-outputs": true,
+            "format": "{name}",
+            "format-icons": {
+                "1": "1",
+                "2": "2",
+                "3": "3",
+                "4": "4",
+                "5": "5"
+            }
+        },
+        "pulseaudio": {
+            "format": "{icon} {volume}%",
+            "format-muted": "M",
+            "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+            "tooltip-format": "{volume}%"
+        },
+        "network": {
+            "format-wifi": "{essid}",
+            "format-ethernet": "E",
+            "format-disconnected": "x",
+            "tooltip-format": "{ifname}: {ipaddr}/{cidr}"
+        },
+        "clock": {
+            "format": "{:%H:%M}",
+            "tooltip-format": "{:%Y-%m-%d %H:%M}"
+        }
     }
-}
+]
