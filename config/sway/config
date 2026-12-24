@@ -49,6 +49,7 @@ bindsym $mod+5 workspace number 5
 bindsym $mod+m exec $term -e magvault
 bindsym $mod+s exec $term -e stix
 bindsym $mod+n exec $term -e nexus
+bindsym $mod+a exec $term -e wiremix
 bindsym $mod+f exec firefox
 bindsym $mod+e exec $term -e mc
 
