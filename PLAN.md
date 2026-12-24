@@ -17,7 +17,8 @@ Light desktop session for management machines and Magvault dedicated clients.
 | Dock / sidebar | Spots (waybar) | The dock is called Spots. Styled to cover basic Ubuntu dock workflow. Launchers for tools. |
 | Sound | PipeWire + WirePlumber | Native only. No pipewire-pulse. |
 | Audio mixer | wiremix | Rust TUI mixer for PipeWire. Volumes, routing, devices. Apache-2.0/MIT. https://github.com/tsowell/wiremix |
-| Video playback | Vulkan / wgpu | MagPlay already on this path. |
+| Video player | MagPlay | Existing Rust frame-accurate player. Needs a thin wrapper so it can open a file directly from the desktop. |
+| Photo viewer | sriv | Rust, winit + wgpu, native Wayland, GPU-accelerated, vim-style keys, thumbnail grid. https://github.com/dllu/sriv |
 | Proxy encode | VA-API for now | Keep until Vulkan video encode is stable and reliable on the AMD cards. Then migrate and drop VA-API. |
 | Network | Nexus | Rust TUI for NetworkManager. Keyboard-first, D-Bus direct, Wayland-friendly. https://github.com/CPT-Dawn/Nexus |
 | Clipboard | wl-clipboard | Wayland native. |
@@ -27,7 +28,8 @@ Light desktop session for management machines and Magvault dedicated clients.
 ## What it launches
 
 - Magvault (TUI)
-- MagPlay (when driven by Magvault or others)
+- MagPlay (via wrapper for direct file open)
+- sriv (photo viewer)
 - Vitalstatistix
 - Terminal
 - Firefox (for web UIs)
@@ -42,7 +44,8 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Sway config that starts a usable session.
 - Spots (waybar) config with basic sidebar look and launchers.
 - PipeWire working for sound.
-- Nexus and wiremix available.
+- Nexus, wiremix, and sriv available.
+- MagPlay wrapper for direct open.
 - Clipboard working.
 
 **Phase 1 – File manager and polish**
@@ -65,6 +68,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 - How closely Spots needs to match Ubuntu’s dock behaviour.
 - Remote method.
 - Whether the session auto-starts or is started on demand.
+- Exact form of the MagPlay wrapper (shell vs small Rust binary).
 
 ## Non-goals
 
