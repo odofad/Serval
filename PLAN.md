@@ -11,9 +11,12 @@ Light desktop session for management machines and Magvault dedicated clients.
 
 ## Packaging
 
+- Everything goes through the package manager. No cargo install, no manual builds, no shortcuts on a production machine.
+- Primary: **apt** (Ubuntu packages + the odofad/stable PPA).
+- Optional fallback only if a tool cannot be packaged for apt: snap or flatpak.
 - Use Ubuntu packages wherever possible (sway, waybar, pipewire, wireplumber, network-manager, ffmpeg, rsync, sqlite, mesa-vulkan-drivers, etc.).
 - Package the suite tools (magvault, magplay, stix, and any Serval-specific helpers) in the existing **odofad/stable** PPA.
-- Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo): fork them into the odofad org, test the source, then package the tested forks into the odofad/stable PPA. No direct cargo install of upstream in production.
+- Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo): fork them into the odofad org, test the source, then package the tested forks into the odofad/stable PPA.
 
 ## Core components
 
