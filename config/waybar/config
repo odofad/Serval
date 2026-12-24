@@ -11,7 +11,9 @@
         "custom/term",
         "custom/firefox",
         "custom/network",
-        "custom/audio"
+        "custom/audio",
+        "custom/photos",
+        "custom/video"
     ],
     "modules-right": [
         "pulseaudio",
@@ -57,6 +59,16 @@
         "format": "A",
         "tooltip": "Audio (wiremix)",
         "on-click": "foot -e wiremix"
+    },
+    "custom/photos": {
+        "format": "I",
+        "tooltip": "Photos (sriv)",
+        "on-click": "sriv"
+    },
+    "custom/video": {
+        "format": "P",
+        "tooltip": "Video (MagPlay)",
+        "on-click": "magplay-wrapper"
     },
     "pulseaudio": {
         "format": "{icon}",
