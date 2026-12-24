@@ -1,0 +1,39 @@
+#cloud-config
+autoinstall:
+  version: 1
+  interactive-sections: []
+  locale: en_US.UTF-8
+  keyboard:
+    layout: us
+  identity:
+    hostname: serval
+    username: serval
+    password: "$6$exDY1mhS4KUYCE/2$zmn9ToZwTKLhCw.b4/b.ZRTIZM30JZ4QrOQ2aOXJ8yk96xpcCof0kxKwuX1kqLG/ygbJ1f8wxED22bTL4F46P0"
+  ssh:
+    install-server: true
+    allow-pw: true
+  kernel:
+    flavor: generic
+  oem:
+    install: false
+  packages:
+    - sway
+    - waybar
+    - foot
+    - pipewire
+    - wireplumber
+    - network-manager
+    - mesa-vulkan-drivers
+    - ffmpeg
+    - rsync
+    - sqlite3
+    - wl-clipboard
+    - power-profiles-daemon
+  late-commands:
+    - curtin in-target -- add-apt-repository -y ppa:odofad/stable
+    - curtin in-target -- apt-get update
+    - curtin in-target -- apt-get install -y magvault magplay stix nexus wiremix sriv notepad rodeo bottom essh alttab
+    - curtin in-target -- systemctl enable power-profiles-daemon
+    - mkdir -p /target/etc/serval
+    - echo "kernel-track: generic" > /target/etc/serval/install-info
+  shutdown: reboot
