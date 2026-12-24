@@ -28,6 +28,8 @@ autoinstall:
     - rsync
     - sqlite3
     - wl-clipboard
+    - firefox
+    - thunderbird
     - power-profiles-daemon
   late-commands:
     - curtin in-target -- add-apt-repository -y ppa:odofad/stable
