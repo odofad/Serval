@@ -54,7 +54,7 @@ bindsym $mod+p exec magplay-wrapper
 bindsym $mod+i exec sriv
 bindsym $mod+comma exec settings
 bindsym $mod+f exec firefox
-bindsym $mod+e exec $term -e mc
+bindsym $mod+e exec $term -e rodeo
 bindsym F1 exec foot -e less /usr/share/doc/serval/MANUAL.md
 
 # Clipboard helpers (wl-clipboard)
