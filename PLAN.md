@@ -18,7 +18,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 | Sound | PipeWire + WirePlumber | Native only. No pipewire-pulse. |
 | Video playback | Vulkan / wgpu | MagPlay already on this path. |
 | Proxy encode | VA-API for now | Keep until Vulkan video encode is stable and reliable on the AMD cards. Then migrate and drop VA-API. |
-| Network | nmtui | TUI front-end to NetworkManager. |
+| Network | Nexus | Rust TUI for NetworkManager. Keyboard-first, D-Bus direct, Wayland-friendly. https://github.com/CPT-Dawn/Nexus |
 | Clipboard | wl-clipboard | Wayland native. |
 | File manager | TBD (MC or Rust TUI) | Dual-pane preferred eventually. Start simple. |
 | Remote | WireGuard + wayvnc or RustDesk | Decide later. |
@@ -31,7 +31,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Terminal
 - Firefox (for web UIs)
 - File manager
-- nmtui
+- Nexus
 
 ## Phases
 
@@ -40,7 +40,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Sway config that starts a usable session.
 - Spots (waybar) config with basic sidebar look and launchers.
 - PipeWire working for sound.
-- nmtui available.
+- Nexus available.
 - Clipboard working.
 
 **Phase 1 – File manager and polish**
