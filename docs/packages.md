@@ -24,6 +24,7 @@ sudo apt install --no-install-recommends \
   ffprobe \
   libsqlite3-dev \
   openssh-client \
+  tmux \
   sudo \
   pkg-config
 ```
@@ -31,10 +32,12 @@ sudo apt install --no-install-recommends \
 From the PPA (once packaged):
 ```bash
 sudo apt install magvault magplay stix
-# + nexus wiremix sriv notepad rodeo bottom (after forking, testing, and packaging)
+# + nexus wiremix sriv notepad rodeo bottom essh (after forking, testing, and packaging)
 ```
 
 Third-party tools are forked into the odofad org, the source is tested, then the tested forks are packaged into odofad/stable.
+
+essh needs tmux on both the local machine and the remote hosts.
 
 MagPlay needs a thin wrapper so it can be launched with a file path like a normal player (to be added).
 
