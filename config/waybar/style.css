@@ -35,6 +35,7 @@ window#waybar.top {
 #custom-files,
 #custom-term,
 #custom-firefox,
+#custom-thunderbird,
 #custom-network,
 #custom-audio,
 #custom-photos,
@@ -60,6 +61,7 @@ window#waybar.top {
 #custom-files { background-image: url("icons/files.svg"); }
 #custom-term { background-image: url("icons/term.svg"); }
 #custom-firefox { background-image: url("icons/firefox.svg"); }
+#custom-thunderbird { background-image: url("icons/thunderbird.svg"); }
 #custom-network { background-image: url("icons/network.svg"); }
 #custom-audio { background-image: url("icons/audio.svg"); }
 #custom-photos { background-image: url("icons/photos.svg"); }
