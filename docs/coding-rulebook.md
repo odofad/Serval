@@ -26,7 +26,7 @@ config/
   swayimg/config
 docs/
   MANUAL.md
-  packages.md
+  INSTALL.md
   coding-rulebook.md
 PLAN.md
 ```
@@ -111,7 +111,7 @@ Scripts should exit non-zero on failure and print a short message to stderr.
 - Prefer well-maintained crates with clear ownership and Apache-2.0 or MIT licenses.
 - Pin versions in `Cargo.lock` when a Rust project exists.
 - Review the features enabled for each dependency.
-- External tools come from Ubuntu's packages or our own apt repo, never straight from upstream. Document the install command in `docs/packages.md`.
+- External tools come from Ubuntu's packages or our own apt repo, never straight from upstream. Document the install command in `docs/INSTALL.md`.
 
 ## 12. Configs
 

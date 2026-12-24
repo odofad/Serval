@@ -1,6 +1,6 @@
 # Serval Operational Manual
 
-Light desktop session for management machines and Magvault clients.
+The desktop for management machines, Magvault clients, and Magvault servers with a screen.
 
 ## Starting Serval
 
@@ -15,7 +15,7 @@ PipeWire, WirePlumber and the bars start automatically. The screen locks before 
 
 - **Left dock (Spots)** — icon launchers for the tools. Starts below the top-left corner.
 - **Top bar** — workspace tabs on the left, volume / network / tray / clock on the right. Starts to the right of the top-left corner.
-- Icons live in `~/.config/waybar/icons/` (from `config/waybar/icons/`).
+- Icons live in `~/.config/waybar/icons/`.
 
 ## Keyboard shortcuts
 
@@ -85,6 +85,8 @@ Plain F1 goes to the focused program. Magvault, Vitalstatistix and essh open the
 
 ## Tools
 
+Some of these are not packaged yet. Their buttons and shortcuts do nothing until the program is installed.
+
 - **Magvault** — media pipeline TUI
 - **MagPlay** — video player (via wrapper)
 - **swayimg** — photo viewer. Shows thumbnails first; Enter opens a photo. It cannot delete photos: Serval turns that key off
@@ -120,10 +122,6 @@ Use essh (Super+o) to manage SSH connections and persistent remote tmux sessions
 ## Clipboard
 
 Wayland native via wl-clipboard. Super+c and Super+v send Ctrl+Insert and Shift+Insert to the focused window, so they work in the terminal too. In a program that ignores them, use its own Ctrl+c and Ctrl+v.
-
-## Remote desktop
-
-Not yet locked in. Options under consideration: WireGuard + wayvnc or RustDesk.
 
 ## Stopping
 

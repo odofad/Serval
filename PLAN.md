@@ -165,7 +165,7 @@ A small TUI with tick boxes. Opens in a terminal at the first login. Can be run 
 
 **Phase 2 – Remote and encode path**
 - Remote desktop method locked in and tested.
-- Document VA-API packages needed for Magvault encode.
+- Document VA-API packages needed for Magvault encode. Package: `mesa-va-drivers`.
 - Note the Vulkan video migration point.
 
 **Phase 3 – Packaging**

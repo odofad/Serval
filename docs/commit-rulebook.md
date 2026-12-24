@@ -33,7 +33,7 @@ Examples:
 
 - Code or config and the docs that describe its observable behaviour (MANUAL.md, PLAN.md).
 - A new keybind and the manual update that lists it.
-- A new external tool and the packages.md install note.
+- A new external tool and the INSTALL.md install note.
 
 ## 5. What does not belong
 

@@ -1,27 +1,29 @@
-# Serval
+<p align="center">
+  <img src="docs/logo/spotty-seated.svg" alt="Spotty, the Serval logo" height="200">
+</p>
 
-Light Wayland desktop for management computers, Magvault clients, and Magvault servers that want a screen.
+<h1 align="center">Serval</h1>
 
-Built on Ubuntu Server 26.04. Sway as the compositor. PipeWire for sound. Vulkan for video. Rust tools. No X11, no PulseAudio compatibility, no legacy graphics stack.
+<p align="center">Production &amp; Broadcast operating environment</p>
 
-Headless servers do not use Serval: they run plain Ubuntu Server with Magvault. This is only for the boxes that have a person in front of them (or that you remote into) and that need to run Magvault, MagPlay, Vitalstatistix, and the rest of the suite.
+Serval is a light Wayland desktop on top of Ubuntu Server 26.04. It is for the machines in a production setup that have a person in front of them: management computers, [Magvault](https://github.com/odofad/magvault) clients, and Magvault servers with a screen.
 
-The dock/sidebar is called **Spots**.
+> **Early days.** The desktop session works, but Serval has no installer or packages of its own yet, and several of the tools it launches are still to be packaged.
 
-## Goals
+## What you get
 
-- Minimal, modern stack only (Wayland, PipeWire, Vulkan, Rust).
-- Spots (the dock) covers the basic Ubuntu workflow but stays efficient.
-- Sound, video playback, and NetworkManager control.
-- File manager (Midnight Commander or Rust equivalent).
-- Cut/copy/paste that works.
-- Remote access when needed (WireGuard + wayvnc or RustDesk).
-- Tight package list. Nothing that turns the machine into full Ubuntu Desktop.
+- **Spots**, a slim dock on the left with one button per tool.
+- **A top bar** with workspaces, volume, network, tray and clock.
+- **Keyboard shortcuts** for everything. Super+F1 opens the manual.
+- **A small, modern base:** Sway, PipeWire and Vulkan. No X11.
 
-## Status
+## Getting started
 
-Just started. See [PLAN.md](PLAN.md).
+- [Install guide](docs/INSTALL.md)
+- [Manual and keyboard shortcuts](docs/MANUAL.md)
+
+Headless servers do not need Serval. Use plain Ubuntu Server there.
 
 ## Licence
 
-Apache License 2.0. Copyright 2026 Painted Dog TV (Pty) Ltd.
+Apache License 2.0. See [LICENSE](LICENSE). Copyright 2026 Painted Dog TV (Pty) Ltd.

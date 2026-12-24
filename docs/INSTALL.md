@@ -1,8 +1,8 @@
-# Minimal packages for a Serval machine
+# Installing Serval
 
-Ubuntu Server 26.04 base.
+Serval runs on Ubuntu Server 26.04. Everything comes from the package manager.
 
-Everything goes through the package manager. Primary is apt. Snap or flatpak only if a tool cannot be packaged for apt. No cargo install on a production machine.
+## 1. Install the packages
 
 ```bash
 sudo apt update
@@ -38,7 +38,7 @@ sudo apt install --no-install-recommends \
   less
 ```
 
-Why the less obvious ones are there:
+What some of them are for:
 
 - `librsvg2-common`: without it the icons on Spots and the top bar are blank.
 - `fonts-ubuntu`, `fonts-dejavu-core`: Ubuntu Server has no desktop fonts.
@@ -46,26 +46,10 @@ Why the less obvious ones are there:
 - `xdg-desktop-portal-*`: file dialogs and screen sharing in Firefox and Thunderbird, which Ubuntu ships as snaps.
 - `ffmpeg` includes `ffprobe`.
 
-From the self-hosted apt repo, once it is live (see `docs/apt-repo.md`):
-```bash
-sudo apt install magvault magplay stix
-# + nexus wiremix notepad rodeo bottom essh serval-alttab (after forking, testing, and packaging)
-```
+## 2. Copy the configs and icons
 
-Until then the buttons and keys for these tools do nothing.
+From a copy of this repo:
 
-Third-party tools are forked into the odofad org, the source is tested, then the tested forks are packaged into the self-hosted apt repo.
-
-essh needs tmux on both the local machine and the remote hosts.
-
-MagPlay needs a thin wrapper so it can be launched with a file path like a normal player (to be added).
-
-Optional for Magvault proxy encode (until Vulkan video is ready):
-```bash
-sudo apt install mesa-va-drivers
-```
-
-Copy the configs and icons:
 ```bash
 mkdir -p ~/.config/sway ~/.config/waybar/icons ~/.config/foot ~/.config/swayimg ~/Pictures
 cp config/sway/config ~/.config/sway/
@@ -76,12 +60,29 @@ cp config/foot/foot.ini ~/.config/foot/
 cp config/swayimg/config ~/.config/swayimg/
 ```
 
-Install the manual so Super+F1 and the help button can find it:
+These replace any configs you already have for the same programs.
+
+## 3. Install the manual
+
+Super+F1 and the help button open it.
+
 ```bash
 sudo mkdir -p /usr/share/doc/serval
 sudo cp docs/MANUAL.md /usr/share/doc/serval/
 ```
 
-Start with `sway` from a TTY, until the login screen (greetd + tuigreet) is set up.
+## 4. Start Serval
 
-PipeWire and WirePlumber start as systemd user services when you log in. pipewire-pulse is added only if Firefox or Thunderbird has no sound without it.
+Log in on a text console and run:
+
+```bash
+sway
+```
+
+PipeWire and WirePlumber start by themselves when you log in.
+
+## Not packaged yet
+
+Magvault, MagPlay, Vitalstatistix, Settings, Nexus, wiremix, rodeo, notepad, bottom and essh are not installed by the steps above. Their buttons and shortcuts do nothing until the programs are there.
+
+essh also needs tmux on the machines you connect to.
