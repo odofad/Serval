@@ -15,13 +15,20 @@ sudo apt install --no-install-recommends \
   firefox \
   mc \
   mesa-vulkan-drivers \
-  wofi
+  wofi \
+  libpipewire-0.3-dev \
+  pkg-config
 ```
 
-Nexus (network TUI) is installed separately:
+Nexus (network TUI):
 ```bash
 cargo install --locked --git https://github.com/CPT-Dawn/Nexus nexus
 # or follow their install docs for the user daemon
+```
+
+wiremix (audio mixer):
+```bash
+cargo install --locked --git https://github.com/tsowell/wiremix
 ```
 
 Optional for Magvault proxy encode (until Vulkan video is ready):
