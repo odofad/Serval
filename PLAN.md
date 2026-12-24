@@ -197,6 +197,7 @@ A small TUI with tick boxes. Opens in a terminal at the first login. Can be run 
 - 2026-12-24: Our alttab package is called `serval-alttab`.
 - 2026-12-24: The ISO works offline.
 - 2026-12-24: The kernel menu is dropped. HWE kernel only. Replaces the HWE vs generic choice made earlier the same day.
+- 2026-12-24: Development happens on the `dev` branch, with the plan, rulebooks, tests and build files. `main` holds only what the public needs. Development moves to a private git server later.
 
 ## Open decisions
 

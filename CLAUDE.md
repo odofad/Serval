@@ -1,6 +1,7 @@
 # Working on Serval
 
 - Start with `PLAN.md` (scope, decisions, phases) and `docs/MANUAL.md` (user-facing behaviour and shortcuts).
+- Work on `dev`. `main` is the clean public branch: no plan, rulebooks, tests or build files. Never merge `dev` into `main`. See the commit rulebook, section 7.
 - House style: `docs/coding-rulebook.md`, `docs/commit-rulebook.md`. Plain, short sentences. One logical change per commit.
 - Configs live under `config/`. Update `docs/MANUAL.md` in the same change when keybinds or visible behaviour change.
 - Where Rust code is written: `cargo fmt` and `cargo clippy --all-targets -- -D warnings` before every commit.

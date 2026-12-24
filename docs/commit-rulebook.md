@@ -49,5 +49,16 @@ Examples:
 
 ## 7. Push
 
-- Push to `main` when the change has been checked.
+- Push to `dev`. All work happens there.
+- `main` is the public branch. It holds the README, licence, configs, logo, manual and install guide, nothing else.
+- Never merge `dev` into `main`: that brings the development files back. Never merge `main` into `dev`: that deletes them.
+- To publish a change, bring over the public files only, once it has been checked:
+
+  ```bash
+  git switch main
+  git checkout dev -- README.md LICENSE config docs/INSTALL.md docs/MANUAL.md docs/logo
+  git commit
+  ```
+
+  `git checkout` does not remove files that were deleted on `dev`. Delete those on `main` by hand.
 - Do not force-push `main`.
