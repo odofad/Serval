@@ -29,8 +29,8 @@
         },
         "custom/files": {
             "format": "F",
-            "tooltip": "Files",
-            "on-click": "foot -e mc"
+            "tooltip": "Files (rodeo)",
+            "on-click": "foot -e rodeo"
         },
         "custom/term": {
             "format": "T",
