@@ -15,6 +15,7 @@
             "custom/photos",
             "custom/video",
             "custom/resources",
+            "custom/ssh",
             "custom/settings",
             "custom/help"
         ],
@@ -67,6 +68,11 @@
             "format": "R",
             "tooltip": "Resources (bottom)",
             "on-click": "foot -e btm"
+        },
+        "custom/ssh": {
+            "format": "O",
+            "tooltip": "SSH (essh)",
+            "on-click": "foot -e essh"
         },
         "custom/settings": {
             "format": "C",
