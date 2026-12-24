@@ -9,7 +9,7 @@ From a TTY:
 sway
 ```
 
-PipeWire, WirePlumber and the bars start automatically.
+PipeWire, WirePlumber and the bars start automatically. The screen locks before the machine sleeps.
 
 ## Bars
 
@@ -27,6 +27,7 @@ Mod is Super (the Windows key).
 | Super+Return | Terminal (foot) |
 | Super+d | Application menu (wofi) |
 | Super+Shift+q | Close focused window |
+| Super+Escape | Lock the screen |
 | Super+Shift+e | Exit Serval (asks for confirmation) |
 
 ### Focus and move
@@ -49,6 +50,7 @@ Mod is Super (the Windows key).
 | Super+3 | Workspace 3 |
 | Super+4 | Workspace 4 |
 | Super+5 | Workspace 5 |
+| Super+Shift+1 to 5 | Move the focused window to that workspace |
 
 You can also click the numbers on the top bar.
 
@@ -60,7 +62,7 @@ You can also click the numbers on the top bar.
 | Super+n | Network (Nexus) |
 | Super+a | Audio (wiremix) |
 | Super+p | Video (MagPlay) |
-| Super+i | Photos (sriv) |
+| Super+i | Photos (swayimg), from `~/Pictures` |
 | Super+r | Resources (bottom) |
 | Super+o | SSH (essh) |
 | Super+, | Settings |
@@ -71,19 +73,21 @@ You can also click the numbers on the top bar.
 ### Clipboard
 | Shortcut | Action |
 |----------|--------|
-| Super+c | Copy (wl-copy) |
-| Super+v | Paste (wl-paste) |
+| Super+c | Copy the selection |
+| Super+v | Paste |
 
 ### Help
 | Shortcut | Action |
 |----------|--------|
-| F1 | Open this manual |
+| Super+F1 | Open this manual |
+
+Plain F1 goes to the focused program. Magvault, Vitalstatistix and essh open their own help with it.
 
 ## Tools
 
 - **Magvault** — media pipeline TUI
 - **MagPlay** — video player (via wrapper)
-- **sriv** — photo viewer
+- **swayimg** — photo viewer. Shows thumbnails first; Enter opens a photo. It cannot delete photos: Serval turns that key off
 - **notepad** — text editor used by Settings
 - **rodeo** — dual-pane file manager (Rust, Apache-2.0)
 - **bottom** — resource monitor (Rust, MIT, graphs for CPU/memory/network/disk)
@@ -98,7 +102,7 @@ You can also click the numbers on the top bar.
 
 Settings is a small TUI that shows the relevant config files. Select one and press Enter to open it in notepad.
 
-Main configs live under `~/.config/sway/` and `~/.config/waybar/`.
+Main configs live under `~/.config/sway/`, `~/.config/waybar/`, `~/.config/foot/` and `~/.config/swayimg/`.
 
 ## Sound
 
@@ -115,7 +119,7 @@ Use essh (Super+o) to manage SSH connections and persistent remote tmux sessions
 
 ## Clipboard
 
-Wayland native via wl-clipboard. Super+c / Super+v work in most places; some apps also support the normal Ctrl+c / Ctrl+v.
+Wayland native via wl-clipboard. Super+c and Super+v send Ctrl+Insert and Shift+Insert to the focused window, so they work in the terminal too. In a program that ignores them, use its own Ctrl+c and Ctrl+v.
 
 ## Remote desktop
 

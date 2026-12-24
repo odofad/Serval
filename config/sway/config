@@ -1,15 +1,20 @@
 # Serval Sway config
 # Minimal, modern, no XWayland.
 
+xwayland disable
+
 # Variables
 set $mod Mod4
 set $term foot
 set $menu wofi --show drun
 
+set $lock swaylock -f -c 1a1a1a
+
 # Startup
-exec pipewire
-exec wireplumber
+# PipeWire and WirePlumber are systemd user services, so they are not started here.
 exec waybar
+# Lock before the machine sleeps, so it never wakes up open.
+exec swayidle -w before-sleep '$lock' lock '$lock'
 
 # Input
 input * {
@@ -24,6 +29,7 @@ output * bg #1a1a1a solid_color
 bindsym $mod+Return exec $term
 bindsym $mod+d exec $menu
 bindsym $mod+Shift+q kill
+bindsym $mod+Escape exec $lock
 bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit Serval?' -b 'Yes' 'swaymsg exit'
 
 # Focus
@@ -44,6 +50,11 @@ bindsym $mod+2 workspace number 2
 bindsym $mod+3 workspace number 3
 bindsym $mod+4 workspace number 4
 bindsym $mod+5 workspace number 5
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
 
 # Launchers for the suite
 bindsym $mod+m exec $term -e magvault
@@ -51,23 +62,20 @@ bindsym $mod+s exec $term -e stix
 bindsym $mod+n exec $term -e nexus
 bindsym $mod+a exec $term -e wiremix
 bindsym $mod+p exec magplay-wrapper
-bindsym $mod+i exec sriv
+bindsym $mod+i exec swayimg --gallery --recursive ~/Pictures || swaynag -m 'No photos in ~/Pictures'
 bindsym $mod+r exec $term -e btm
 bindsym $mod+o exec $term -e essh
 bindsym $mod+comma exec settings
 bindsym $mod+f exec firefox
 bindsym $mod+t exec thunderbird
 bindsym $mod+e exec $term -e rodeo
-bindsym F1 exec foot -e less /usr/share/doc/serval/MANUAL.md
+# Super+F1, not F1: Magvault, Vitalstatistix and essh use F1 for their own help.
+bindsym $mod+F1 exec $term -e less /usr/share/doc/serval/MANUAL.md
 
-# Clipboard helpers (wl-clipboard)
-bindsym $mod+c exec wl-copy
-bindsym $mod+v exec wl-paste
-
-# Bar
-bar {
-    swaybar_command waybar
-}
+# Copy and paste in the focused window. Ctrl+Insert and Shift+Insert also work in
+# a terminal, where Ctrl+c would stop the running program.
+bindsym $mod+c exec wtype -M ctrl -k Insert -m ctrl
+bindsym $mod+v exec wtype -M shift -k Insert -m shift
 
 # Floating for some tools if needed
 for_window [app_id="firefox"] floating disable

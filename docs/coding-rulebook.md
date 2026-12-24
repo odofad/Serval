@@ -21,6 +21,8 @@ config/
   sway/config
   waybar/config
   waybar/style.css
+  foot/foot.ini
+  swayimg/config
 docs/
   MANUAL.md
   packages.md

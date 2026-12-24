@@ -1,0 +1,8 @@
+# Serval swayimg config
+# swayimg's own Shift+Delete deletes the photo from disk. A viewer must never do that.
+
+[keys.viewer]
+Shift+Delete = none
+
+[keys.gallery]
+Shift+Delete = none
