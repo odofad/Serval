@@ -14,7 +14,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 | Piece | Choice | Notes |
 |-------|--------|-------|
 | Compositor | Sway | Wayland only. No XWayland unless forced later. |
-| Bar / sidebar | waybar | Styled to cover basic Ubuntu dock workflow. Launchers for tools. |
+| Dock / sidebar | Spots (waybar) | The dock is called Spots. Styled to cover basic Ubuntu dock workflow. Launchers for tools. |
 | Sound | PipeWire + WirePlumber | Native only. No pipewire-pulse. |
 | Video playback | Vulkan / wgpu | MagPlay already on this path. |
 | Proxy encode | VA-API for now | Keep until Vulkan video encode is stable and reliable on the AMD cards. Then migrate and drop VA-API. |
@@ -38,7 +38,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 **Phase 0 – Skeleton**
 - Minimal package list.
 - Sway config that starts a usable session.
-- waybar config with basic sidebar look and launchers.
+- Spots (waybar) config with basic sidebar look and launchers.
 - PipeWire working for sound.
 - nmtui available.
 - Clipboard working.
@@ -60,7 +60,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 ## Open decisions
 
 - Exact file manager (Midnight Commander vs a Rust one like xplr/felix/superfile vs custom).
-- How closely the sidebar needs to match Ubuntu’s dock behaviour.
+- How closely Spots needs to match Ubuntu’s dock behaviour.
 - Remote method.
 - Whether the session auto-starts or is started on demand.
 
