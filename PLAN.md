@@ -124,13 +124,19 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
 - Meta-package or install script that pulls Ubuntu packages + the odofad/stable PPA and installs the Serval configs.
 - Keep it reversible.
 
+## Decisions
+
+- 2026-12-24: The top-left corner (48x32) belongs to neither bar. Spots starts below it. The top bar starts to its right.
+- 2026-12-24: The settings launcher is a small TUI.
+- 2026-12-24: Spots and the bar widgets get icons (set in `docs/mockups/icons/`). This replaces "single letters, no icons for now". Tray apps bring their own icons.
+- 2026-12-24: Running-tool marker on Spots is suggested only: white left edge on a running tool, lighter fill on the focused one. Not yet confirmed.
+
 ## Open decisions
 
 - How closely Spots needs to match Ubuntu’s dock behaviour.
 - Remote desktop method.
 - Whether the session auto-starts or is started on demand.
 - Exact form of the MagPlay wrapper (shell vs small Rust binary).
-- Exact form of the settings launcher (script vs small TUI).
 
 ## Non-goals
 
