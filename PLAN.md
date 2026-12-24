@@ -159,6 +159,7 @@ Both install the same Serval packages. Power-profiles-daemon is enabled; further
 - 2026-12-24: alttab locked in as the window switcher (MIT, pure Rust, no GTK).
 - 2026-12-24: Self-hosted apt repo (reprepro) replaces Launchpad. Build script in `scripts/build-from-github.sh`.
 - 2026-12-24: Thunderbird added as default email client alongside Firefox. Super+t.
+- 2026-12-24: The logo is a serval called Spotty. Two poses, seated and pouncing. SVGs in `docs/logo/`.
 
 ## Open decisions
 
