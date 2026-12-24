@@ -20,38 +20,41 @@ Light desktop session for management machines and Magvault dedicated clients.
 
 ## Bars
 
-Two waybar instances. Both are always visible. Dark, minimal, no icons for now (single letters). Scale later if needed.
+Two waybar instances. Both are always visible. Dark, minimal. Spots and bar widgets use the icon set in `docs/mockups/icons/` (24px line icons). Scale later if needed.
 
 ### Spots (left dock)
 
 - Position: left
 - Width: 48px
+- Starts below the top-left corner (margin-top: 32px). The 48x32 corner belongs to neither bar.
 - Role: launchers only. No workspace indicators, no status.
-- Order (top to bottom):
-  1. M — Magvault
-  2. S — Vitalstatistix
-  3. F — Files (rodeo)
-  4. T — Terminal
-  5. W — Firefox
-  6. N — Network (Nexus)
-  7. A — Audio (wiremix)
-  8. I — Photos (sriv)
-  9. P — Video (MagPlay)
-  10. R — Resources (bottom)
-  11. O — SSH (essh)
-  12. C — Settings
-  13. ? — Help
+- Order (top to bottom), icons from `docs/mockups/icons/`:
+  1. magvault — Magvault
+  2. stix — Vitalstatistix
+  3. files — Files (rodeo)
+  4. term — Terminal
+  5. firefox — Firefox (fox kit)
+  6. network — Network (Nexus)
+  7. audio — Audio (wiremix)
+  8. photos — Photos (sriv)
+  9. video — Video (MagPlay)
+  10. resources — Resources (bottom)
+  11. ssh — SSH (essh)
+  12. settings — Settings
+  13. help — Help
 - Click launches the tool. Tooltip shows the full name.
 - Same actions as the Super+ keybinds.
+- Icons are installed to `~/.config/waybar/icons/` and referenced from style.css.
 
 ### Top bar
 
 - Position: top
 - Height: 32px
+- Starts to the right of the top-left corner (margin-left: 48px).
 - Role: workspace switching + status.
 - Left side: workspace tabs (1–5). Click or Super+number to switch. Current workspace is highlighted.
 - Right side (right to left): clock, tray, network status, volume.
-- Volume click toggles mute (wpctl). Network shows essid or E for ethernet.
+- Volume and network use the icon set (vol, mute, wifi, eth, down). Volume click toggles mute (wpctl).
 - No launchers on the top bar. Launchers stay on Spots.
 
 ### Behaviour notes
@@ -60,13 +63,14 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
 - No XWayland, no Pulse shim. Volume module uses the PipeWire path.
 - Theming stays minimal until Phase 1. Dark background, light text, clear active workspace.
 - Keyboard remains the primary way to launch tools. The dock is the mouse fallback.
+- Running-tool marker on Spots (white left edge + lighter fill when focused) is suggested only, not yet confirmed.
 
 ## Core components
 
 | Piece | Choice | Notes |
 |-------|--------|-------|
 | Compositor | Sway | Wayland only. No XWayland unless forced later. |
-| Dock / sidebar | Spots (waybar left) | Left dock called Spots. Launchers for tools. |
+| Dock / sidebar | Spots (waybar left) | Left dock called Spots. Icon launchers for tools. |
 | Top bar | waybar top | Workspace tabs on the left of the top bar. Clock, volume, network, tray on the right. Same bar, Ubuntu-style. |
 | Sound | PipeWire + WirePlumber | Native only. No pipewire-pulse. |
 | Audio mixer | wiremix | Rust TUI mixer for PipeWire. Volumes, routing, devices. Apache-2.0/MIT. https://github.com/tsowell/wiremix |
@@ -76,7 +80,7 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
 | File manager | rodeo | Dual-pane Rust TUI, Apache-2.0, Norton/MC inspired with Vim-style keys. https://github.com/lordgreg/rodeo |
 | Resource monitor | bottom (btm) | Rust TUI system monitor with graphs. MIT. https://github.com/ClementTsang/bottom |
 | SSH / remote sessions | essh | Rust TUI SSH workspace with persistent tmux sessions. MIT. https://github.com/matthart1983/essh |
-| Settings | Config file list | A small launcher that shows the relevant config files and opens the chosen one in notepad. |
+| Settings | Small TUI | Lists the relevant config files. Enter opens the chosen one in notepad. |
 | Proxy encode | VA-API for now | Keep until Vulkan video encode is stable and reliable on the AMD cards. Then migrate and drop VA-API. |
 | Network | Nexus | Rust TUI for NetworkManager. Keyboard-first, D-Bus direct, Wayland-friendly. https://github.com/CPT-Dawn/Nexus |
 | Clipboard | wl-clipboard | Wayland native. |
@@ -96,23 +100,24 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
 - Firefox (for web UIs)
 - Nexus
 - wiremix
-- Settings (list of config files)
+- Settings (TUI list of config files)
 
 ## Phases
 
 **Phase 0 – Skeleton**
 - Minimal package list.
 - Sway config that starts a usable session.
-- Spots (waybar left) + top bar (workspaces, clock, widgets).
+- Spots (waybar left) + top bar (workspaces, clock, widgets) with icons.
 - PipeWire working for sound.
 - Nexus, wiremix, sriv, notepad, rodeo, bottom, and essh available.
 - MagPlay wrapper for direct open.
-- Settings launcher that opens configs in notepad.
+- Settings TUI that opens configs in notepad.
 - Clipboard working.
 
 **Phase 1 – Polish**
 - Keybinds for common tasks.
 - Basic theming so it doesn’t look raw.
+- Confirm or drop the running-tool marker on Spots.
 
 **Phase 2 – Remote and encode path**
 - Remote desktop method locked in and tested.
@@ -128,7 +133,7 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
 
 - 2026-12-24: The top-left corner (48x32) belongs to neither bar. Spots starts below it. The top bar starts to its right.
 - 2026-12-24: The settings launcher is a small TUI.
-- 2026-12-24: Spots and the bar widgets get icons (set in `docs/mockups/icons/`). This replaces "single letters, no icons for now". Tray apps bring their own icons.
+- 2026-12-24: Spots and the bar widgets get icons (set in `docs/mockups/icons/`). Replaces single letters. Tray apps bring their own icons.
 - 2026-12-24: Running-tool marker on Spots is suggested only: white left edge on a running tool, lighter fill on the focused one. Not yet confirmed.
 
 ## Open decisions
@@ -137,6 +142,9 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
 - Remote desktop method.
 - Whether the session auto-starts or is started on demand.
 - Exact form of the MagPlay wrapper (shell vs small Rust binary).
+- Confirm the running-tool marker on Spots.
+- Foot and notepad theme (plan has none).
+- Exit bar (swaynag) colours.
 
 ## Non-goals
 
