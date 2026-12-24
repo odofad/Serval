@@ -9,6 +9,12 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Editors and admin staff stay on Macs.
 - Modern stack only: Sway (Wayland), PipeWire (no Pulse shim), Vulkan, Rust tools. No X11, no legacy acceleration paths unless temporarily required.
 
+## Packaging
+
+- Use Ubuntu packages wherever possible (sway, waybar, pipewire, wireplumber, network-manager, ffmpeg, rsync, sqlite, mesa-vulkan-drivers, etc.).
+- Package the suite tools (magvault, magplay, stix, and any Serval-specific helpers) in the existing **odofad/stable** PPA.
+- Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo) are installed via `cargo install` for now, or later packaged into the same PPA if they stabilise.
+
 ## Core components
 
 | Piece | Choice | Notes |
@@ -64,7 +70,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Note the Vulkan video migration point.
 
 **Phase 3 – Packaging**
-- Install script or meta-package so a fresh Ubuntu Server can become a Serval client with one command.
+- Meta-package or install script that pulls Ubuntu packages + the odofad/stable PPA and installs the Serval configs.
 - Keep it reversible.
 
 ## Open decisions
