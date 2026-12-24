@@ -16,7 +16,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Optional fallback only if a tool cannot be packaged for apt: snap or flatpak.
 - Use Ubuntu packages wherever possible (sway, waybar, pipewire, wireplumber, network-manager, ffmpeg, rsync, sqlite, mesa-vulkan-drivers, etc.).
 - Package the suite tools (magvault, magplay, stix, and any Serval-specific helpers) in the existing **odofad/stable** PPA.
-- Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo, bottom): fork them into the odofad org, test the source, then package the tested forks into the odofad/stable PPA.
+- Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo, bottom, essh): fork them into the odofad org, test the source, then package the tested forks into the odofad/stable PPA.
 
 ## Bars
 
@@ -38,8 +38,9 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
   8. I — Photos (sriv)
   9. P — Video (MagPlay)
   10. R — Resources (bottom)
-  11. C — Settings
-  12. ? — Help
+  11. O — SSH (essh)
+  12. C — Settings
+  13. ? — Help
 - Click launches the tool. Tooltip shows the full name.
 - Same actions as the Super+ keybinds.
 
@@ -74,11 +75,12 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
 | Text editor | notepad | Simple graphical editor (Rust + egui). Used for config files. https://github.com/MarketKernel/notepad |
 | File manager | rodeo | Dual-pane Rust TUI, Apache-2.0, Norton/MC inspired with Vim-style keys. https://github.com/lordgreg/rodeo |
 | Resource monitor | bottom (btm) | Rust TUI system monitor with graphs. MIT. https://github.com/ClementTsang/bottom |
+| SSH / remote sessions | essh | Rust TUI SSH workspace with persistent tmux sessions. MIT. https://github.com/matthart1983/essh |
 | Settings | Config file list | A small launcher that shows the relevant config files and opens the chosen one in notepad. |
 | Proxy encode | VA-API for now | Keep until Vulkan video encode is stable and reliable on the AMD cards. Then migrate and drop VA-API. |
 | Network | Nexus | Rust TUI for NetworkManager. Keyboard-first, D-Bus direct, Wayland-friendly. https://github.com/CPT-Dawn/Nexus |
 | Clipboard | wl-clipboard | Wayland native. |
-| Remote | WireGuard + wayvnc or RustDesk | Decide later. |
+| Remote desktop | WireGuard + wayvnc or RustDesk | Decide later. |
 
 ## What it launches
 
@@ -88,6 +90,7 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
 - notepad (for configs)
 - rodeo (file manager)
 - bottom (resource monitor)
+- essh (SSH + tmux sessions)
 - Vitalstatistix
 - Terminal
 - Firefox (for web UIs)
@@ -102,7 +105,7 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
 - Sway config that starts a usable session.
 - Spots (waybar left) + top bar (workspaces, clock, widgets).
 - PipeWire working for sound.
-- Nexus, wiremix, sriv, notepad, rodeo, and bottom available.
+- Nexus, wiremix, sriv, notepad, rodeo, bottom, and essh available.
 - MagPlay wrapper for direct open.
 - Settings launcher that opens configs in notepad.
 - Clipboard working.
@@ -112,7 +115,7 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
 - Basic theming so it doesn’t look raw.
 
 **Phase 2 – Remote and encode path**
-- Remote access method locked in and tested.
+- Remote desktop method locked in and tested.
 - Document VA-API packages needed for Magvault encode.
 - Note the Vulkan video migration point.
 
@@ -124,7 +127,7 @@ Two waybar instances. Both are always visible. Dark, minimal, no icons for now (
 ## Open decisions
 
 - How closely Spots needs to match Ubuntu’s dock behaviour.
-- Remote method.
+- Remote desktop method.
 - Whether the session auto-starts or is started on demand.
 - Exact form of the MagPlay wrapper (shell vs small Rust binary).
 - Exact form of the settings launcher (script vs small TUI).
