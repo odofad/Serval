@@ -1,0 +1,41 @@
+* {
+    font-family: "Ubuntu", "Noto Sans", sans-serif;
+    font-size: 12px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: #2d2d2d;
+    color: #ffffff;
+    border-right: 1px solid #444;
+}
+
+#workspaces button {
+    padding: 4px;
+    margin: 2px;
+    background: transparent;
+    color: #aaa;
+}
+
+#workspaces button.focused {
+    background: #555;
+    color: #fff;
+}
+
+#custom-magvault,
+#custom-stix,
+#custom-files,
+#custom-term,
+#custom-firefox,
+#custom-network {
+    padding: 6px;
+    margin: 2px;
+    background: #3a3a3a;
+    border-radius: 4px;
+}
+
+#pulseaudio,
+#clock {
+    padding: 4px;
+    margin: 2px;
+}
