@@ -10,7 +10,8 @@
         "custom/files",
         "custom/term",
         "custom/firefox",
-        "custom/network"
+        "custom/network",
+        "custom/audio"
     ],
     "modules-right": [
         "pulseaudio",
@@ -51,6 +52,11 @@
         "format": "N",
         "tooltip": "Network (Nexus)",
         "on-click": "foot -e nexus"
+    },
+    "custom/audio": {
+        "format": "A",
+        "tooltip": "Audio (wiremix)",
+        "on-click": "foot -e wiremix"
     },
     "pulseaudio": {
         "format": "{icon}",
