@@ -49,8 +49,8 @@
     },
     "custom/network": {
         "format": "N",
-        "tooltip": "Network",
-        "on-click": "foot -e nmtui"
+        "tooltip": "Network (Nexus)",
+        "on-click": "foot -e nexus"
     },
     "pulseaudio": {
         "format": "{icon}",
