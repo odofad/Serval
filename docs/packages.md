@@ -17,6 +17,7 @@ sudo apt install --no-install-recommends \
   network-manager \
   wl-clipboard \
   firefox \
+  thunderbird \
   mesa-vulkan-drivers \
   wofi \
   rsync \
@@ -29,13 +30,13 @@ sudo apt install --no-install-recommends \
   pkg-config
 ```
 
-From the PPA (once packaged):
+From the PPA / self-hosted repo (once packaged):
 ```bash
 sudo apt install magvault magplay stix
-# + nexus wiremix sriv notepad rodeo bottom essh (after forking, testing, and packaging)
+# + nexus wiremix sriv notepad rodeo bottom essh alttab (after forking, testing, and packaging)
 ```
 
-Third-party tools are forked into the odofad org, the source is tested, then the tested forks are packaged into odofad/stable.
+Third-party tools are forked into the odofad org, the source is tested, then the tested forks are packaged into the self-hosted apt repo.
 
 essh needs tmux on both the local machine and the remote hosts.
 
