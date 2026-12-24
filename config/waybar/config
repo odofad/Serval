@@ -3,6 +3,7 @@
         "layer": "top",
         "position": "left",
         "width": 48,
+        "margin-top": 32,
         "spacing": 4,
         "modules-left": [
             "custom/magvault",
@@ -20,67 +21,67 @@
             "custom/help"
         ],
         "custom/magvault": {
-            "format": "M",
+            "format": "",
             "tooltip": "Magvault",
             "on-click": "foot -e magvault"
         },
         "custom/stix": {
-            "format": "S",
+            "format": "",
             "tooltip": "Vitalstatistix",
             "on-click": "foot -e stix"
         },
         "custom/files": {
-            "format": "F",
+            "format": "",
             "tooltip": "Files (rodeo)",
             "on-click": "foot -e rodeo"
         },
         "custom/term": {
-            "format": "T",
+            "format": "",
             "tooltip": "Terminal",
             "on-click": "foot"
         },
         "custom/firefox": {
-            "format": "W",
+            "format": "",
             "tooltip": "Firefox",
             "on-click": "firefox"
         },
         "custom/network": {
-            "format": "N",
+            "format": "",
             "tooltip": "Network (Nexus)",
             "on-click": "foot -e nexus"
         },
         "custom/audio": {
-            "format": "A",
+            "format": "",
             "tooltip": "Audio (wiremix)",
             "on-click": "foot -e wiremix"
         },
         "custom/photos": {
-            "format": "I",
+            "format": "",
             "tooltip": "Photos (sriv)",
             "on-click": "sriv"
         },
         "custom/video": {
-            "format": "P",
+            "format": "",
             "tooltip": "Video (MagPlay)",
             "on-click": "magplay-wrapper"
         },
         "custom/resources": {
-            "format": "R",
+            "format": "",
             "tooltip": "Resources (bottom)",
             "on-click": "foot -e btm"
         },
         "custom/ssh": {
-            "format": "O",
+            "format": "",
             "tooltip": "SSH (essh)",
             "on-click": "foot -e essh"
         },
         "custom/settings": {
-            "format": "C",
+            "format": "",
             "tooltip": "Settings",
             "on-click": "settings"
         },
         "custom/help": {
-            "format": "?",
+            "format": "",
             "tooltip": "Help",
             "on-click": "foot -e less /usr/share/doc/serval/MANUAL.md"
         }
@@ -89,6 +90,7 @@
         "layer": "top",
         "position": "top",
         "height": 32,
+        "margin-left": 48,
         "spacing": 8,
         "modules-left": [
             "sway/workspaces"
@@ -112,15 +114,15 @@
             }
         },
         "pulseaudio": {
-            "format": "{icon} {volume}%",
-            "format-muted": "M",
+            "format": "{volume}%",
+            "format-muted": "",
             "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
             "tooltip-format": "{volume}%"
         },
         "network": {
             "format-wifi": "{essid}",
-            "format-ethernet": "E",
-            "format-disconnected": "x",
+            "format-ethernet": "",
+            "format-disconnected": "",
             "tooltip-format": "{ifname}: {ipaddr}/{cidr}"
         },
         "clock": {
