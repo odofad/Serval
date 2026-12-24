@@ -39,7 +39,8 @@ window#waybar.top {
 #custom-audio,
 #custom-photos,
 #custom-video,
-#custom-settings {
+#custom-settings,
+#custom-help {
     padding: 6px;
     margin: 2px;
     background: #3a3a3a;
