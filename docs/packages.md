@@ -46,15 +46,16 @@ Optional for Magvault proxy encode (until Vulkan video is ready):
 sudo apt install mesa-va-drivers
 ```
 
-Copy the configs:
+Copy the configs and icons:
 ```bash
-mkdir -p ~/.config/sway ~/.config/waybar
+mkdir -p ~/.config/sway ~/.config/waybar/icons
 cp config/sway/config ~/.config/sway/
 cp config/waybar/config ~/.config/waybar/
 cp config/waybar/style.css ~/.config/waybar/
+cp docs/mockups/icons/*.svg ~/.config/waybar/icons/
 ```
 
-Install the manual so F1 and the ? button can find it:
+Install the manual so F1 and the help button can find it:
 ```bash
 sudo mkdir -p /usr/share/doc/serval
 sudo cp docs/MANUAL.md /usr/share/doc/serval/
