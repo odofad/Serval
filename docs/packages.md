@@ -13,7 +13,6 @@ sudo apt install --no-install-recommends \
   network-manager \
   wl-clipboard \
   firefox \
-  mc \
   mesa-vulkan-drivers \
   wofi \
   libpipewire-0.3-dev \
@@ -41,6 +40,11 @@ notepad (text editor for configs):
 cargo install --locked --git https://github.com/MarketKernel/notepad
 ```
 
+rodeo (file manager):
+```bash
+cargo install --locked --git https://github.com/lordgreg/rodeo
+```
+
 MagPlay is built and installed from its own repo. A thin wrapper script (or small binary) will be added so it can be launched with a file path like a normal player.
 
 Optional for Magvault proxy encode (until Vulkan video is ready):
@@ -56,7 +60,7 @@ cp config/waybar/config ~/.config/waybar/
 cp config/waybar/style.css ~/.config/waybar/
 ```
 
-Install the manual so Super+? and the ? button can find it:
+Install the manual so F1 and the ? button can find it:
 ```bash
 sudo mkdir -p /usr/share/doc/serval
 sudo cp docs/MANUAL.md /usr/share/doc/serval/
