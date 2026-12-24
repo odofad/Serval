@@ -21,11 +21,11 @@ Light desktop session for management machines and Magvault dedicated clients.
 | Video player | MagPlay | Existing Rust frame-accurate player. Needs a thin wrapper so it can open a file directly from the desktop. |
 | Photo viewer | sriv | Rust, winit + wgpu, native Wayland, GPU-accelerated, vim-style keys, thumbnail grid. https://github.com/dllu/sriv |
 | Text editor | notepad | Simple graphical editor (Rust + egui). Used for config files. https://github.com/MarketKernel/notepad |
+| File manager | rodeo | Dual-pane Rust TUI, Apache-2.0, Norton/MC inspired with Vim-style keys. https://github.com/lordgreg/rodeo |
 | Settings | Config file list | A small launcher that shows the relevant config files and opens the chosen one in notepad. |
 | Proxy encode | VA-API for now | Keep until Vulkan video encode is stable and reliable on the AMD cards. Then migrate and drop VA-API. |
 | Network | Nexus | Rust TUI for NetworkManager. Keyboard-first, D-Bus direct, Wayland-friendly. https://github.com/CPT-Dawn/Nexus |
 | Clipboard | wl-clipboard | Wayland native. |
-| File manager | TBD (MC or Rust TUI) | Dual-pane preferred eventually. Start simple. |
 | Remote | WireGuard + wayvnc or RustDesk | Decide later. |
 
 ## What it launches
@@ -34,10 +34,10 @@ Light desktop session for management machines and Magvault dedicated clients.
 - MagPlay (via wrapper for direct file open)
 - sriv (photo viewer)
 - notepad (for configs)
+- rodeo (file manager)
 - Vitalstatistix
 - Terminal
 - Firefox (for web UIs)
-- File manager
 - Nexus
 - wiremix
 - Settings (list of config files)
@@ -49,13 +49,12 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Sway config that starts a usable session.
 - Spots (waybar left) + top bar (workspaces, clock, widgets).
 - PipeWire working for sound.
-- Nexus, wiremix, sriv, and notepad available.
+- Nexus, wiremix, sriv, notepad, and rodeo available.
 - MagPlay wrapper for direct open.
 - Settings launcher that opens configs in notepad.
 - Clipboard working.
 
-**Phase 1 – File manager and polish**
-- Pick and integrate file manager.
+**Phase 1 – Polish**
 - Keybinds for common tasks.
 - Basic theming so it doesn’t look raw.
 
@@ -70,7 +69,6 @@ Light desktop session for management machines and Magvault dedicated clients.
 
 ## Open decisions
 
-- Exact file manager (Midnight Commander vs a Rust one like xplr/felix/superfile vs custom).
 - How closely Spots needs to match Ubuntu’s dock behaviour.
 - Remote method.
 - Whether the session auto-starts or is started on demand.
