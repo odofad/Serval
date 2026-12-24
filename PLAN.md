@@ -14,7 +14,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Everything goes through the package manager. No cargo install, no manual builds, no shortcuts on a production machine.
 - Primary: **apt** (Ubuntu packages + a self-hosted apt repository).
 - Optional fallback only if a tool cannot be packaged for apt: snap or flatpak.
-- Use Ubuntu packages wherever possible (sway, waybar, pipewire, wireplumber, network-manager, ffmpeg, rsync, sqlite, mesa-vulkan-drivers, etc.).
+- Use Ubuntu packages wherever possible (sway, waybar, pipewire, wireplumber, network-manager, firefox, thunderbird, ffmpeg, rsync, sqlite, mesa-vulkan-drivers, etc.).
 - Self-hosted apt repo (reprepro) replaces Launchpad. See `docs/apt-repo.md`.
 - Package the suite tools (magvault, magplay, stix, and any Serval-specific helpers) into the self-hosted repo.
 - Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo, bottom, essh, alttab): fork them into the odofad org, test the source, then package the tested forks into the self-hosted repo.
@@ -36,14 +36,15 @@ Two waybar instances. Both are always visible. Dark, minimal. Spots and bar widg
   3. files — Files (rodeo)
   4. term — Terminal
   5. firefox — Firefox (fox kit)
-  6. network — Network (Nexus)
-  7. audio — Audio (wiremix)
-  8. photos — Photos (sriv)
-  9. video — Video (MagPlay)
-  10. resources — Resources (bottom)
-  11. ssh — SSH (essh)
-  12. settings — Settings
-  13. help — Help
+  6. thunderbird — Thunderbird
+  7. network — Network (Nexus)
+  8. audio — Audio (wiremix)
+  9. photos — Photos (sriv)
+  10. video — Video (MagPlay)
+  11. resources — Resources (bottom)
+  12. ssh — SSH (essh)
+  13. settings — Settings
+  14. help — Help
 - Click launches the tool. Tooltip shows the full name.
 - Same actions as the Super+ keybinds.
 - Icons are installed to `~/.config/waybar/icons/` and referenced from style.css.
@@ -88,6 +89,8 @@ Two waybar instances. Both are always visible. Dark, minimal. Spots and bar widg
 | Network | Nexus | Rust TUI for NetworkManager. Keyboard-first, D-Bus direct, Wayland-friendly. https://github.com/CPT-Dawn/Nexus |
 | Clipboard | wl-clipboard | Wayland native. |
 | Remote desktop | WireGuard + wayvnc or RustDesk | Decide later. |
+| Web | Firefox | Ubuntu package. Super+f. |
+| Email | Thunderbird | Ubuntu package. Super+t. |
 
 ## ISO and kernel choice
 
@@ -112,6 +115,7 @@ Both install the same Serval packages. Power-profiles-daemon is enabled; further
 - Vitalstatistix
 - Terminal
 - Firefox (for web UIs)
+- Thunderbird (email)
 - Nexus
 - wiremix
 - Settings (TUI list of config files)
@@ -154,6 +158,7 @@ Both install the same Serval packages. Power-profiles-daemon is enabled; further
 - 2026-12-24: ISO offers HWE/desktop kernel vs generic/server kernel at boot. HWE recommended for management and Magvault clients.
 - 2026-12-24: alttab locked in as the window switcher (MIT, pure Rust, no GTK).
 - 2026-12-24: Self-hosted apt repo (reprepro) replaces Launchpad. Build script in `scripts/build-from-github.sh`.
+- 2026-12-24: Thunderbird added as default email client alongside Firefox. Super+t.
 
 ## Open decisions
 
