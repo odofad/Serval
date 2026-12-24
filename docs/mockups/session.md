@@ -49,6 +49,8 @@ Canvas: https://claude.ai/artifact/3pdvwNpis6pjkfRU85EkcQ
 | A | Audio (wiremix) | Super+a |
 | I | Photos (sriv) | Super+i |
 | P | Video (MagPlay) | Super+p |
+| R | Resources (bottom) | Super+r |
+| O | SSH (essh) | Super+o |
 | C | Settings | Super+, |
 | ? | Help | F1 |
 
@@ -68,7 +70,8 @@ Canvas: https://claude.ai/artifact/3pdvwNpis6pjkfRU85EkcQ
 4. Volume and network need an icon set. Drawn as 16px line icons: volume, muted, Wi-Fi, ethernet, network down.
 5. The tray needs icons. Tray apps bring their own. Two placeholder slots are drawn.
 
-6. Icon set drawn for Spots and the bar widgets. 24px grid, 1.75 line, one grey. SVGs are in `docs/mockups/icons/`. Spots now shows icons, not letters. The plan still says single letters, so `PLAN.md` needs the change.
+6. Firefox uses a fox kit head. Resources is a bar chart. SSH is a server stack.
+7. Icon set drawn for Spots and the bar widgets. 24px grid, 1.75 line, one grey. SVGs are in `docs/mockups/icons/`. Spots now shows icons, not letters. The plan still says single letters, so `PLAN.md` needs the change.
 
 ## Open points
 
