@@ -19,6 +19,8 @@ Light desktop session for management machines and Magvault dedicated clients.
 | Audio mixer | wiremix | Rust TUI mixer for PipeWire. Volumes, routing, devices. Apache-2.0/MIT. https://github.com/tsowell/wiremix |
 | Video player | MagPlay | Existing Rust frame-accurate player. Needs a thin wrapper so it can open a file directly from the desktop. |
 | Photo viewer | sriv | Rust, winit + wgpu, native Wayland, GPU-accelerated, vim-style keys, thumbnail grid. https://github.com/dllu/sriv |
+| Text editor | notepad | Simple graphical editor (Rust + egui). Used for config files. https://github.com/MarketKernel/notepad |
+| Settings | Config file list | A small launcher that shows the relevant config files and opens the chosen one in notepad. |
 | Proxy encode | VA-API for now | Keep until Vulkan video encode is stable and reliable on the AMD cards. Then migrate and drop VA-API. |
 | Network | Nexus | Rust TUI for NetworkManager. Keyboard-first, D-Bus direct, Wayland-friendly. https://github.com/CPT-Dawn/Nexus |
 | Clipboard | wl-clipboard | Wayland native. |
@@ -30,12 +32,14 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Magvault (TUI)
 - MagPlay (via wrapper for direct file open)
 - sriv (photo viewer)
+- notepad (for configs)
 - Vitalstatistix
 - Terminal
 - Firefox (for web UIs)
 - File manager
 - Nexus
 - wiremix
+- Settings (list of config files)
 
 ## Phases
 
@@ -44,8 +48,9 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Sway config that starts a usable session.
 - Spots (waybar) config with basic sidebar look and launchers.
 - PipeWire working for sound.
-- Nexus, wiremix, and sriv available.
+- Nexus, wiremix, sriv, and notepad available.
 - MagPlay wrapper for direct open.
+- Settings launcher that opens configs in notepad.
 - Clipboard working.
 
 **Phase 1 – File manager and polish**
@@ -69,6 +74,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Remote method.
 - Whether the session auto-starts or is started on demand.
 - Exact form of the MagPlay wrapper (shell vs small Rust binary).
+- Exact form of the settings launcher (script vs small TUI).
 
 ## Non-goals
 
