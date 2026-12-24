@@ -15,7 +15,7 @@ PipeWire, WirePlumber and the bars start automatically. The screen locks before 
 
 - **Left dock (Spots)** — icon launchers for the tools. Starts below the top-left corner.
 - **Top bar** — workspace tabs on the left, volume / network / tray / clock on the right. Starts to the right of the top-left corner.
-- Icons live in `~/.config/waybar/icons/` (from `docs/mockups/icons/`).
+- Icons live in `~/.config/waybar/icons/` (from `config/waybar/icons/`).
 
 ## Keyboard shortcuts
 

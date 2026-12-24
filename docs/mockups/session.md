@@ -2,7 +2,7 @@
 
 Source: `PLAN.md` (Bars), `docs/MANUAL.md`, `config/`. Icons and corner gap are now reflected in the plan and waybar config.
 
-Screen size drawn: 1440x810. Bars are at true pixel size (Spots 48px, top bar 32px). Dark theme from `config/waybar/style.css`. Spots uses the icon set in `docs/mockups/icons/`.
+Screen size drawn: 1440x810. Bars are at true pixel size (Spots 48px, top bar 32px). Dark theme from `config/waybar/style.css`. Spots uses the icon set in `config/waybar/icons/`.
 
 Canvas: https://claude.ai/artifact/3pdvwNpis6pjkfRU85EkcQ
 
@@ -76,7 +76,7 @@ The top-left 48x32 corner is empty. Spots starts below it. The top bar starts to
 4. Volume and network use the icon set. Drawn as 16px line icons.
 5. The tray needs icons. Tray apps bring their own. Two placeholder slots are drawn.
 6. Firefox uses a fox kit head. Resources is a bar chart. SSH is a server stack.
-7. Icon set drawn for Spots and the bar widgets. 24px grid, 1.75 line, one grey. SVGs are in `docs/mockups/icons/`. Synced into PLAN.md and waybar style.css.
+7. Icon set drawn for Spots and the bar widgets. 24px grid, 1.75 line, one grey. SVGs are in `config/waybar/icons/`. Synced into PLAN.md and waybar style.css.
 8. Thunderbird added next to Firefox. Envelope-style icon. Super+t.
 
 ## Open points

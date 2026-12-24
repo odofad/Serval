@@ -24,7 +24,7 @@ Light desktop session for management machines, Magvault clients and Magvault ser
 
 ## Bars
 
-Two waybar instances. Both are always visible. Dark, minimal. Spots and bar widgets use the icon set in `docs/mockups/icons/` (24px line icons). Scale later if needed.
+Two waybar instances. Both are always visible. Dark, minimal. Spots and bar widgets use the icon set in `config/waybar/icons/` (24px line icons). Scale later if needed.
 
 ### Spots (left dock)
 
@@ -32,7 +32,7 @@ Two waybar instances. Both are always visible. Dark, minimal. Spots and bar widg
 - Width: 48px
 - Starts below the top-left corner (margin-top: 32px). The 48x32 corner belongs to neither bar.
 - Role: launchers only. No workspace indicators, no status.
-- Order (top to bottom), icons from `docs/mockups/icons/`:
+- Order (top to bottom), icons from `config/waybar/icons/`:
   1. magvault — Magvault
   2. stix — Vitalstatistix
   3. files — Files (rodeo)
@@ -178,7 +178,7 @@ A small TUI with tick boxes. Opens in a terminal at the first login. Can be run 
 
 - 2026-12-24: The top-left corner (48x32) belongs to neither bar. Spots starts below it. The top bar starts to its right.
 - 2026-12-24: The settings launcher is a small TUI.
-- 2026-12-24: Spots and the bar widgets get icons (set in `docs/mockups/icons/`). Replaces single letters. Tray apps bring their own icons.
+- 2026-12-24: Spots and the bar widgets get icons (set in `config/waybar/icons/`). Replaces single letters. Tray apps bring their own icons.
 - 2026-12-24: Running-tool marker on Spots is suggested only: white left edge on a running tool, lighter fill on the focused one. Not yet confirmed.
 - 2026-12-24: alttab locked in as the window switcher (MIT, pure Rust, no GTK).
 - 2026-12-24: Self-hosted apt repo (reprepro) replaces Launchpad. Build script in `scripts/build-from-github.sh`.

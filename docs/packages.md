@@ -71,7 +71,7 @@ mkdir -p ~/.config/sway ~/.config/waybar/icons ~/.config/foot ~/.config/swayimg 
 cp config/sway/config ~/.config/sway/
 cp config/waybar/config ~/.config/waybar/
 cp config/waybar/style.css ~/.config/waybar/
-cp docs/mockups/icons/*.svg ~/.config/waybar/icons/
+cp config/waybar/icons/*.svg ~/.config/waybar/icons/
 cp config/foot/foot.ini ~/.config/foot/
 cp config/swayimg/config ~/.config/swayimg/
 ```
