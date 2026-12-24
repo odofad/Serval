@@ -55,6 +55,7 @@ bindsym $mod+i exec sriv
 bindsym $mod+comma exec settings
 bindsym $mod+f exec firefox
 bindsym $mod+e exec $term -e mc
+bindsym $mod+question exec foot -e less /usr/share/doc/serval/MANUAL.md
 
 # Clipboard helpers (wl-clipboard)
 bindsym $mod+c exec wl-copy
