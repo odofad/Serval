@@ -1,58 +1,49 @@
 #!/usr/bin/env bash
 # Build a .deb from a GitHub repository (Rust projects).
-# Usage: ./build-from-github.sh <owner/repo> [ref] [package-name]
+# The .deb lands in the folder the script is run from.
 #
-# Requires: git, cargo, cargo-deb (or dpkg-deb), build-essential
-# Install cargo-deb once: cargo install cargo-deb
+# Usage: build-from-github.sh <owner/repo> [ref] [package]
+#   ref      branch, tag or full commit hash (default: the repo's default branch).
+#            Use a reviewed commit for anything that goes into the apt repo.
+#   package  which package to build, for a repo that holds several (Nexus: nexus)
+#
+# Requires: git, cargo, cargo-deb, build-essential
+# On the build machine only, once: cargo install --locked cargo-deb
+#
+# Each repo keeps one build folder in ~/.cache/serval-build, reused by the next build.
 
 set -euo pipefail
 
-if [[ $# -lt 1 ]]; then
-  echo "Usage: $0 <owner/repo> [ref] [package-name]"
+fail() {
+  echo "$1" >&2
   exit 1
-fi
+}
 
-REPO="$1"
-REF="${2:-main}"
-PKG_NAME="${3:-}"
+[[ $# -ge 1 && $# -le 3 ]] || fail "Usage: $0 <owner/repo> [ref] [package]"
 
-WORKDIR=$(mktemp -d)
-trap 'rm -rf "$WORKDIR"' EXIT
+repo="$1"
+ref="${2:-HEAD}"
+package="${3:-}"
+out_dir="$PWD"
 
-cd "$WORKDIR"
-git clone --depth 1 --branch "$REF" "https://github.com/${REPO}.git" src
-cd src
+[[ "$repo" =~ ^[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*$ ]] || fail "Not an owner/repo name: $repo"
+[[ "$ref" != -* ]] || fail "Not a branch, tag or commit: $ref"
+command -v cargo-deb >/dev/null || fail "cargo-deb not found. Install it with: cargo install --locked cargo-deb"
 
-if [[ -z "$PKG_NAME" ]]; then
-  # Try to read name from Cargo.toml
-  if [[ -f Cargo.toml ]]; then
-    PKG_NAME=$(grep -m1 '^name' Cargo.toml | cut -d'"' -f2)
-  else
-    PKG_NAME=$(basename "$REPO")
-  fi
-fi
+build_dir="${XDG_CACHE_HOME:-$HOME/.cache}/serval-build/$repo"
+mkdir -p "$build_dir"
+cd "$build_dir"
 
-echo "Building $PKG_NAME from $REPO@$REF"
+# Fetch rather than clone --branch, which does not take a commit hash.
+git init -q
+git fetch -q --depth 1 "https://github.com/${repo}.git" "$ref"
+git checkout -q --force FETCH_HEAD
 
-if [[ -f Cargo.toml ]]; then
-  cargo build --release
-  if command -v cargo-deb >/dev/null 2>&1; then
-    cargo deb --no-build
-    DEB=$(find target/debian -name '*.deb' | head -n1)
-  else
-    echo "cargo-deb not found. Install with: cargo install cargo-deb"
-    echo "Or package the binary in target/release/ manually."
-    exit 1
-  fi
-else
-  echo "No Cargo.toml found. This script currently supports Rust projects."
-  exit 1
-fi
+[[ -f Cargo.toml ]] || fail "No Cargo.toml in $repo. This script only builds Rust projects."
+# cargo-deb would leave out what debian/ adds: users, services, cron jobs, man pages.
+[[ ! -d debian ]] || fail "$repo has its own debian/ folder. Build it with dpkg-buildpackage instead."
 
-if [[ -n "$DEB" && -f "$DEB" ]]; then
-  cp "$DEB" "$OLDPWD/"
-  echo "Built: $OLDPWD/$(basename "$DEB")"
-else
-  echo "No .deb produced"
-  exit 1
-fi
+echo "Building $repo at $(git rev-parse HEAD)"
+args=(--locked --output "$out_dir")
+[[ -z "$package" ]] || args+=(--package "$package")
+cargo deb "${args[@]}"
