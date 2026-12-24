@@ -18,6 +18,47 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Package the suite tools (magvault, magplay, stix, and any Serval-specific helpers) in the existing **odofad/stable** PPA.
 - Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo): fork them into the odofad org, test the source, then package the tested forks into the odofad/stable PPA.
 
+## Bars
+
+Two waybar instances. Both are always visible. Dark, minimal, no icons for now (single letters). Scale later if needed.
+
+### Spots (left dock)
+
+- Position: left
+- Width: 48px
+- Role: launchers only. No workspace indicators, no status.
+- Order (top to bottom):
+  1. M — Magvault
+  2. S — Vitalstatistix
+  3. F — Files (rodeo)
+  4. T — Terminal
+  5. W — Firefox
+  6. N — Network (Nexus)
+  7. A — Audio (wiremix)
+  8. I — Photos (sriv)
+  9. P — Video (MagPlay)
+  10. C — Settings
+  11. ? — Help
+- Click launches the tool. Tooltip shows the full name.
+- Same actions as the Super+ keybinds.
+
+### Top bar
+
+- Position: top
+- Height: 32px
+- Role: workspace switching + status.
+- Left side: workspace tabs (1–5). Click or Super+number to switch. Current workspace is highlighted.
+- Right side (right to left): clock, tray, network status, volume.
+- Volume click toggles mute (wpctl). Network shows essid or E for ethernet.
+- No launchers on the top bar. Launchers stay on Spots.
+
+### Behaviour notes
+
+- Both bars start with `exec waybar` in the Sway config.
+- No XWayland, no Pulse shim. Volume module uses the PipeWire path.
+- Theming stays minimal until Phase 1. Dark background, light text, clear active workspace.
+- Keyboard remains the primary way to launch tools. The dock is the mouse fallback.
+
 ## Core components
 
 | Piece | Choice | Notes |
