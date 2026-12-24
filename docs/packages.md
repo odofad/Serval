@@ -2,7 +2,7 @@
 
 Ubuntu Server 26.04 base.
 
-Use Ubuntu packages wherever possible. Suite tools (magvault, magplay, stix) and tested forks of third-party tools come from the **odofad/stable** PPA.
+Everything goes through the package manager. Primary is apt. Snap or flatpak only if a tool cannot be packaged for apt. No cargo install on a production machine.
 
 ```bash
 sudo add-apt-repository ppa:odofad/stable
@@ -31,10 +31,10 @@ sudo apt install --no-install-recommends \
 From the PPA (once packaged):
 ```bash
 sudo apt install magvault magplay stix
-# + nexus wiremix sriv notepad rodeo (after forking and testing)
+# + nexus wiremix sriv notepad rodeo (after forking, testing, and packaging)
 ```
 
-Third-party tools are forked into the odofad org, the source is tested, then the tested forks are packaged into odofad/stable. No direct cargo install of upstream in production.
+Third-party tools are forked into the odofad org, the source is tested, then the tested forks are packaged into odofad/stable.
 
 MagPlay needs a thin wrapper so it can be launched with a file path like a normal player (to be added).
 
