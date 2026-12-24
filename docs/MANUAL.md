@@ -62,7 +62,7 @@ You can also click the numbers on the top bar.
 | Super+i | Photos (sriv) |
 | Super+, | Settings |
 | Super+f | Firefox |
-| Super+e | File manager (mc) |
+| Super+e | File manager (rodeo) |
 
 ### Clipboard
 | Shortcut | Action |
@@ -81,11 +81,11 @@ You can also click the numbers on the top bar.
 - **MagPlay** — video player (via wrapper)
 - **sriv** — photo viewer
 - **notepad** — text editor used by Settings
+- **rodeo** — dual-pane file manager (Rust, Apache-2.0)
 - **Nexus** — network manager TUI
 - **wiremix** — audio mixer TUI
 - **Settings** — list of config files, opens the chosen one in notepad
 - **Firefox** — web UI access
-- **mc** — file manager (Midnight Commander)
 
 ## Settings
 
