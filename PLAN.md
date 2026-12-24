@@ -16,7 +16,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Optional fallback only if a tool cannot be packaged for apt: snap or flatpak.
 - Use Ubuntu packages wherever possible (sway, waybar, pipewire, wireplumber, network-manager, ffmpeg, rsync, sqlite, mesa-vulkan-drivers, etc.).
 - Package the suite tools (magvault, magplay, stix, and any Serval-specific helpers) in the existing **odofad/stable** PPA.
-- Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo, bottom, essh): fork them into the odofad org, test the source, then package the tested forks into the odofad/stable PPA.
+- Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo, bottom, essh, alttab): fork them into the odofad org, test the source, then package the tested forks into the odofad/stable PPA.
 
 ## Bars
 
@@ -80,11 +80,23 @@ Two waybar instances. Both are always visible. Dark, minimal. Spots and bar widg
 | File manager | rodeo | Dual-pane Rust TUI, Apache-2.0, Norton/MC inspired with Vim-style keys. https://github.com/lordgreg/rodeo |
 | Resource monitor | bottom (btm) | Rust TUI system monitor with graphs. MIT. https://github.com/ClementTsang/bottom |
 | SSH / remote sessions | essh | Rust TUI SSH workspace with persistent tmux sessions. MIT. https://github.com/matthart1983/essh |
+| Window switcher | alttab | Pure Rust, MIT, no GTK. MRU overlay for Sway. https://github.com/e-gautier/alttab |
 | Settings | Small TUI | Lists the relevant config files. Enter opens the chosen one in notepad. |
 | Proxy encode | VA-API for now | Keep until Vulkan video encode is stable and reliable on the AMD cards. Then migrate and drop VA-API. |
 | Network | Nexus | Rust TUI for NetworkManager. Keyboard-first, D-Bus direct, Wayland-friendly. https://github.com/CPT-Dawn/Nexus |
 | Clipboard | wl-clipboard | Wayland native. |
 | Remote desktop | WireGuard + wayvnc or RustDesk | Decide later. |
+
+## ISO and kernel choice
+
+Custom ISO based on Ubuntu Server 26.04. See `iso/` for the autoinstall configs and build notes.
+
+Two boot menu entries on the ISO:
+
+- **Serval – HWE/desktop kernel** — `kernel.flavor: hwe` + OEM packages. Recommended for management machines and Magvault clients.
+- **Serval – Server kernel** — `kernel.flavor: generic`, no OEM. For machines that should stay on the GA track.
+
+Both install the same Serval packages. Power-profiles-daemon is enabled; further tunes can be added as late-commands.
 
 ## What it launches
 
@@ -101,6 +113,7 @@ Two waybar instances. Both are always visible. Dark, minimal. Spots and bar widg
 - Nexus
 - wiremix
 - Settings (TUI list of config files)
+- alttab (Alt+Tab switcher)
 
 ## Phases
 
@@ -109,7 +122,7 @@ Two waybar instances. Both are always visible. Dark, minimal. Spots and bar widg
 - Sway config that starts a usable session.
 - Spots (waybar left) + top bar (workspaces, clock, widgets) with icons.
 - PipeWire working for sound.
-- Nexus, wiremix, sriv, notepad, rodeo, bottom, and essh available.
+- Nexus, wiremix, sriv, notepad, rodeo, bottom, essh, and alttab available.
 - MagPlay wrapper for direct open.
 - Settings TUI that opens configs in notepad.
 - Clipboard working.
@@ -128,6 +141,7 @@ Two waybar instances. Both are always visible. Dark, minimal. Spots and bar widg
 - Fork the third-party tools, test the source, package the tested forks into odofad/stable.
 - Meta-package or install script that pulls Ubuntu packages + the odofad/stable PPA and installs the Serval configs.
 - Keep it reversible.
+- Custom ISO with kernel choice (HWE vs generic).
 
 ## Decisions
 
@@ -135,6 +149,8 @@ Two waybar instances. Both are always visible. Dark, minimal. Spots and bar widg
 - 2026-12-24: The settings launcher is a small TUI.
 - 2026-12-24: Spots and the bar widgets get icons (set in `docs/mockups/icons/`). Replaces single letters. Tray apps bring their own icons.
 - 2026-12-24: Running-tool marker on Spots is suggested only: white left edge on a running tool, lighter fill on the focused one. Not yet confirmed.
+- 2026-12-24: ISO offers HWE/desktop kernel vs generic/server kernel at boot. HWE recommended for management and Magvault clients.
+- 2026-12-24: alttab locked in as the window switcher (MIT, pure Rust, no GTK).
 
 ## Open decisions
 
