@@ -60,6 +60,7 @@ You can also click the numbers on the top bar.
 | Super+a | Audio (wiremix) |
 | Super+p | Video (MagPlay) |
 | Super+i | Photos (sriv) |
+| Super+r | Resources (bottom) |
 | Super+, | Settings |
 | Super+f | Firefox |
 | Super+e | File manager (rodeo) |
@@ -82,6 +83,7 @@ You can also click the numbers on the top bar.
 - **sriv** — photo viewer
 - **notepad** — text editor used by Settings
 - **rodeo** — dual-pane file manager (Rust, Apache-2.0)
+- **bottom** — resource monitor (Rust, MIT, graphs for CPU/memory/network/disk)
 - **Nexus** — network manager TUI
 - **wiremix** — audio mixer TUI
 - **Settings** — list of config files, opens the chosen one in notepad
