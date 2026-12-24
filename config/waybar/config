@@ -13,7 +13,8 @@
         "custom/network",
         "custom/audio",
         "custom/photos",
-        "custom/video"
+        "custom/video",
+        "custom/settings"
     ],
     "modules-right": [
         "pulseaudio",
@@ -69,6 +70,11 @@
         "format": "P",
         "tooltip": "Video (MagPlay)",
         "on-click": "magplay-wrapper"
+    },
+    "custom/settings": {
+        "format": "C",
+        "tooltip": "Settings",
+        "on-click": "settings"
     },
     "pulseaudio": {
         "format": "{icon}",
