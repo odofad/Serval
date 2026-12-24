@@ -14,7 +14,8 @@
             "custom/audio",
             "custom/photos",
             "custom/video",
-            "custom/settings"
+            "custom/settings",
+            "custom/help"
         ],
         "custom/magvault": {
             "format": "M",
@@ -65,6 +66,11 @@
             "format": "C",
             "tooltip": "Settings",
             "on-click": "settings"
+        },
+        "custom/help": {
+            "format": "?",
+            "tooltip": "Help",
+            "on-click": "foot -e less /usr/share/doc/serval/MANUAL.md"
         }
     },
     {
