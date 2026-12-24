@@ -31,7 +31,7 @@ sudo apt install --no-install-recommends \
 From the PPA (once packaged):
 ```bash
 sudo apt install magvault magplay stix
-# + nexus wiremix sriv notepad rodeo (after forking, testing, and packaging)
+# + nexus wiremix sriv notepad rodeo bottom (after forking, testing, and packaging)
 ```
 
 Third-party tools are forked into the odofad org, the source is tested, then the tested forks are packaged into odofad/stable.
