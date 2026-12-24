@@ -1,10 +1,10 @@
 # Serval
 
-Light Wayland desktop for the management computers and dedicated Magvault clients.
+Light Wayland desktop for management computers, Magvault clients, and Magvault servers that want a screen.
 
 Built on Ubuntu Server 26.04. Sway as the compositor. PipeWire for sound. Vulkan for video. Rust tools. No X11, no PulseAudio compatibility, no legacy graphics stack.
 
-Most production servers stay headless. This is only for the boxes that have a person in front of them (or that you remote into) and that need to run Magvault, MagPlay, Vitalstatistix, and the rest of the suite.
+Headless servers do not use Serval: they run plain Ubuntu Server with Magvault. This is only for the boxes that have a person in front of them (or that you remote into) and that need to run Magvault, MagPlay, Vitalstatistix, and the rest of the suite.
 
 The dock/sidebar is called **Spots**.
 

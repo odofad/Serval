@@ -108,7 +108,7 @@ Scripts should exit non-zero on failure and print a short message to stderr.
 - Prefer well-maintained crates with clear ownership and Apache-2.0 or MIT licenses.
 - Pin versions in `Cargo.lock` when a Rust project exists.
 - Review the features enabled for each dependency.
-- External tools (Nexus, wiremix, sriv, notepad) are installed from their upstream repos. Document the install command in `docs/packages.md`.
+- External tools come from Ubuntu's packages or our own apt repo, never straight from upstream. Document the install command in `docs/packages.md`.
 
 ## 12. Configs
 
@@ -125,8 +125,8 @@ Scripts should exit non-zero on failure and print a short message to stderr.
 
 ## 14. Scope
 
-- Only for management computers and Magvault dedicated clients.
-- Headless servers stay headless.
+- For management computers, Magvault clients, and Magvault servers that want a desktop.
+- Headless servers do not use Serval.
 - Editors and admin staff stay on Macs.
 - Do not expand into a full desktop environment.
 
