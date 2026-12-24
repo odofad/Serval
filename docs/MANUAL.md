@@ -61,6 +61,7 @@ You can also click the numbers on the top bar.
 | Super+p | Video (MagPlay) |
 | Super+i | Photos (sriv) |
 | Super+r | Resources (bottom) |
+| Super+o | SSH (essh) |
 | Super+, | Settings |
 | Super+f | Firefox |
 | Super+e | File manager (rodeo) |
@@ -84,6 +85,7 @@ You can also click the numbers on the top bar.
 - **notepad** — text editor used by Settings
 - **rodeo** — dual-pane file manager (Rust, Apache-2.0)
 - **bottom** — resource monitor (Rust, MIT, graphs for CPU/memory/network/disk)
+- **essh** — SSH workspace with persistent tmux sessions (Rust, MIT)
 - **Nexus** — network manager TUI
 - **wiremix** — audio mixer TUI
 - **Settings** — list of config files, opens the chosen one in notepad
@@ -104,11 +106,15 @@ Use wiremix (Super+a) for full control.
 
 Use Nexus (Super+n) to manage connections.
 
+## SSH / remote terminals
+
+Use essh (Super+o) to manage SSH connections and persistent remote tmux sessions. Requires tmux on both the local machine and the remote hosts.
+
 ## Clipboard
 
 Wayland native via wl-clipboard. Super+c / Super+v work in most places; some apps also support the normal Ctrl+c / Ctrl+v.
 
-## Remote
+## Remote desktop
 
 Not yet locked in. Options under consideration: WireGuard + wayvnc or RustDesk.
 
