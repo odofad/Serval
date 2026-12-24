@@ -53,6 +53,7 @@ bindsym $mod+a exec $term -e wiremix
 bindsym $mod+p exec magplay-wrapper
 bindsym $mod+i exec sriv
 bindsym $mod+r exec $term -e btm
+bindsym $mod+o exec $term -e essh
 bindsym $mod+comma exec settings
 bindsym $mod+f exec firefox
 bindsym $mod+e exec $term -e rodeo
