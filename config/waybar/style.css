@@ -39,13 +39,35 @@ window#waybar.top {
 #custom-audio,
 #custom-photos,
 #custom-video,
+#custom-resources,
+#custom-ssh,
 #custom-settings,
 #custom-help {
     padding: 6px;
     margin: 2px;
-    background: #3a3a3a;
+    background-color: #3a3a3a;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 24px 24px;
     border-radius: 4px;
+    min-width: 36px;
+    min-height: 36px;
+    color: transparent;
 }
+
+#custom-magvault { background-image: url("icons/magvault.svg"); }
+#custom-stix { background-image: url("icons/stix.svg"); }
+#custom-files { background-image: url("icons/files.svg"); }
+#custom-term { background-image: url("icons/term.svg"); }
+#custom-firefox { background-image: url("icons/firefox.svg"); }
+#custom-network { background-image: url("icons/network.svg"); }
+#custom-audio { background-image: url("icons/audio.svg"); }
+#custom-photos { background-image: url("icons/photos.svg"); }
+#custom-video { background-image: url("icons/video.svg"); }
+#custom-resources { background-image: url("icons/resources.svg"); }
+#custom-ssh { background-image: url("icons/ssh.svg"); }
+#custom-settings { background-image: url("icons/settings.svg"); }
+#custom-help { background-image: url("icons/help.svg"); }
 
 #pulseaudio,
 #network,
@@ -53,4 +75,32 @@ window#waybar.top {
 #tray {
     padding: 4px 8px;
     margin: 2px;
+}
+
+#pulseaudio {
+    background-image: url("icons/vol.svg");
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 16px 16px;
+    padding-left: 22px;
+}
+
+#pulseaudio.muted {
+    background-image: url("icons/mute.svg");
+}
+
+#network {
+    background-image: url("icons/wifi.svg");
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 16px 16px;
+    padding-left: 22px;
+}
+
+#network.disconnected {
+    background-image: url("icons/down.svg");
+}
+
+#network.ethernet {
+    background-image: url("icons/eth.svg");
 }
