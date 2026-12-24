@@ -55,7 +55,7 @@ Two waybar instances. Both are always visible. Dark, minimal. Spots and bar widg
 
 - Position: top
 - Height: 32px
-- Starts to the right of the top-left corner (margin-left: 48px).
+- Starts to the right of the top-left corner. Spots reserves those 48px, so the top bar needs no margin.
 - Role: workspace switching + status.
 - Left side: workspace tabs (1–5). Click or Super+number to switch. Current workspace is highlighted.
 - Right side (right to left): clock, tray, network status, volume.
@@ -64,7 +64,7 @@ Two waybar instances. Both are always visible. Dark, minimal. Spots and bar widg
 
 ### Behaviour notes
 
-- Both bars start with `exec waybar` in the Sway config.
+- Both bars start with `exec waybar` in the Sway config. A `bar` block as well would draw them twice.
 - No XWayland. The volume module uses the PipeWire path, never the Pulse shim.
 - Theming stays minimal until Phase 1. Dark background, light text, clear active workspace.
 - Keyboard remains the primary way to launch tools. The dock is the mouse fallback.

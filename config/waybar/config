@@ -22,73 +22,73 @@
             "custom/help"
         ],
         "custom/magvault": {
-            "format": "",
-            "tooltip": "Magvault",
+            "format": " ",
+            "tooltip-format": "Magvault",
             "on-click": "foot -e magvault"
         },
         "custom/stix": {
-            "format": "",
-            "tooltip": "Vitalstatistix",
+            "format": " ",
+            "tooltip-format": "Vitalstatistix",
             "on-click": "foot -e stix"
         },
         "custom/files": {
-            "format": "",
-            "tooltip": "Files (rodeo)",
+            "format": " ",
+            "tooltip-format": "Files (rodeo)",
             "on-click": "foot -e rodeo"
         },
         "custom/term": {
-            "format": "",
-            "tooltip": "Terminal",
+            "format": " ",
+            "tooltip-format": "Terminal",
             "on-click": "foot"
         },
         "custom/firefox": {
-            "format": "",
-            "tooltip": "Firefox",
+            "format": " ",
+            "tooltip-format": "Firefox",
             "on-click": "firefox"
         },
         "custom/thunderbird": {
-            "format": "",
-            "tooltip": "Thunderbird",
+            "format": " ",
+            "tooltip-format": "Thunderbird",
             "on-click": "thunderbird"
         },
         "custom/network": {
-            "format": "",
-            "tooltip": "Network (Nexus)",
+            "format": " ",
+            "tooltip-format": "Network (Nexus)",
             "on-click": "foot -e nexus"
         },
         "custom/audio": {
-            "format": "",
-            "tooltip": "Audio (wiremix)",
+            "format": " ",
+            "tooltip-format": "Audio (wiremix)",
             "on-click": "foot -e wiremix"
         },
         "custom/photos": {
-            "format": "",
-            "tooltip": "Photos (sriv)",
-            "on-click": "sriv"
+            "format": " ",
+            "tooltip-format": "Photos (swayimg)",
+            "on-click": "swayimg --gallery --recursive ~/Pictures || swaynag -m 'No photos in ~/Pictures'"
         },
         "custom/video": {
-            "format": "",
-            "tooltip": "Video (MagPlay)",
+            "format": " ",
+            "tooltip-format": "Video (MagPlay)",
             "on-click": "magplay-wrapper"
         },
         "custom/resources": {
-            "format": "",
-            "tooltip": "Resources (bottom)",
+            "format": " ",
+            "tooltip-format": "Resources (bottom)",
             "on-click": "foot -e btm"
         },
         "custom/ssh": {
-            "format": "",
-            "tooltip": "SSH (essh)",
+            "format": " ",
+            "tooltip-format": "SSH (essh)",
             "on-click": "foot -e essh"
         },
         "custom/settings": {
-            "format": "",
-            "tooltip": "Settings",
+            "format": " ",
+            "tooltip-format": "Settings",
             "on-click": "settings"
         },
         "custom/help": {
-            "format": "",
-            "tooltip": "Help",
+            "format": " ",
+            "tooltip-format": "Help",
             "on-click": "foot -e less /usr/share/doc/serval/MANUAL.md"
         }
     },
@@ -96,13 +96,12 @@
         "layer": "top",
         "position": "top",
         "height": 32,
-        "margin-left": 48,
         "spacing": 8,
         "modules-left": [
             "sway/workspaces"
         ],
         "modules-right": [
-            "pulseaudio",
+            "wireplumber",
             "network",
             "tray",
             "clock"
@@ -111,25 +110,27 @@
             "disable-scroll": true,
             "all-outputs": true,
             "format": "{name}",
-            "format-icons": {
-                "1": "1",
-                "2": "2",
-                "3": "3",
-                "4": "4",
-                "5": "5"
+            "persistent-workspaces": {
+                "1": [],
+                "2": [],
+                "3": [],
+                "4": [],
+                "5": []
             }
         },
-        "pulseaudio": {
+        "wireplumber": {
             "format": "{volume}%",
-            "format-muted": "",
+            "format-muted": " ",
             "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
             "tooltip-format": "{volume}%"
         },
         "network": {
             "format-wifi": "{essid}",
-            "format-ethernet": "",
-            "format-disconnected": "",
-            "tooltip-format": "{ifname}: {ipaddr}/{cidr}"
+            "format-ethernet": " ",
+            "format-linked": " ",
+            "format-disconnected": " ",
+            "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+            "tooltip-format-disconnected": "No network"
         },
         "clock": {
             "format": "{:%H:%M}",

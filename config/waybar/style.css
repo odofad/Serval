@@ -44,14 +44,15 @@ window#waybar.top {
 #custom-ssh,
 #custom-settings,
 #custom-help {
-    padding: 6px;
+    /* 43 + 2x2 margin + 1 border = the 48px bar. 14 buttons fit a 720px screen. */
+    padding: 0;
     margin: 2px;
     background-color: #3a3a3a;
     background-repeat: no-repeat;
     background-position: center;
     background-size: 24px 24px;
     border-radius: 4px;
-    min-width: 36px;
+    min-width: 43px;
     min-height: 36px;
     color: transparent;
 }
@@ -71,7 +72,7 @@ window#waybar.top {
 #custom-settings { background-image: url("icons/settings.svg"); }
 #custom-help { background-image: url("icons/help.svg"); }
 
-#pulseaudio,
+#wireplumber,
 #network,
 #clock,
 #tray {
@@ -79,7 +80,7 @@ window#waybar.top {
     margin: 2px;
 }
 
-#pulseaudio {
+#wireplumber {
     background-image: url("icons/vol.svg");
     background-repeat: no-repeat;
     background-position: left center;
@@ -87,7 +88,7 @@ window#waybar.top {
     padding-left: 22px;
 }
 
-#pulseaudio.muted {
+#wireplumber.muted {
     background-image: url("icons/mute.svg");
 }
 
@@ -99,7 +100,9 @@ window#waybar.top {
     padding-left: 22px;
 }
 
-#network.disconnected {
+#network.disconnected,
+#network.linked,
+#network.disabled {
     background-image: url("icons/down.svg");
 }
 

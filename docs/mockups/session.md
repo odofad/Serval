@@ -14,7 +14,7 @@ Canvas: https://claude.ai/artifact/3pdvwNpis6pjkfRU85EkcQ
 | Bars: states and Spots | Top bar as ethernet, Wi-Fi, muted, network down. Spots with tooltip, click command and Super key per button. |
 | Exit confirmation | `Super+Shift+e` shows the swaynag bar "Exit Serval?" with Yes. |
 | Settings | `Super+,` lists the config files in a small TUI. Enter opens the chosen one in notepad. |
-| Help | `F1` opens `MANUAL.md` in foot with less. |
+| Help | `Super+F1` opens `MANUAL.md` in foot with less. |
 
 ## Layout
 
@@ -54,12 +54,12 @@ The top-left 48x32 corner is empty. Spots starts below it. The top bar starts to
 | thunderbird | Thunderbird | Super+t |
 | network | Network (Nexus) | Super+n |
 | audio | Audio (wiremix) | Super+a |
-| photos | Photos (sriv) | Super+i |
+| photos | Photos (swayimg) | Super+i |
 | video | Video (MagPlay) | Super+p |
 | resources | Resources (bottom) | Super+r |
 | ssh | SSH (essh) | Super+o |
 | settings | Settings | Super+, |
-| help | Help | F1 |
+| help | Help | Super+F1 |
 
 ## Top bar
 
@@ -70,7 +70,7 @@ The top-left 48x32 corner is empty. Spots starts below it. The top bar starts to
 
 ## Decisions (2026-12-24)
 
-1. The top-left corner (48x32) belongs to neither bar. It is drawn empty. Spots starts below it. The top bar starts right of it. Synced in waybar config (margin-top / margin-left).
+1. The top-left corner (48x32) belongs to neither bar. It is drawn empty. Spots starts below it. The top bar starts right of it. Synced in waybar config (margin-top on Spots; Spots itself pushes the top bar right).
 2. The Settings launcher is a small TUI. Drawn as a list in foot.
 3. Running tools on Spots: suggested. A white 3px edge on the left of a running tool's button. The focused tool also gets the lighter fill (`#555`), like the current workspace tab. Not yet confirmed.
 4. Volume and network use the icon set. Drawn as 16px line icons.
