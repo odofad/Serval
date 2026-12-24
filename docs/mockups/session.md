@@ -27,6 +27,7 @@ Canvas: https://claude.ai/artifact/3pdvwNpis6pjkfRU85EkcQ
 |F |                                                           |
 |T |                                                           |
 |W |                                                           |
+|B |                                                           |
 |N |                                                           |
 |A |                                                           |
 |I |                                                           |
@@ -50,6 +51,7 @@ The top-left 48x32 corner is empty. Spots starts below it. The top bar starts to
 | files | Files (rodeo) | Super+e |
 | term | Terminal | Super+Return |
 | firefox (fox kit) | Firefox | Super+f |
+| thunderbird | Thunderbird | Super+t |
 | network | Network (Nexus) | Super+n |
 | audio | Audio (wiremix) | Super+a |
 | photos | Photos (sriv) | Super+i |
@@ -75,6 +77,7 @@ The top-left 48x32 corner is empty. Spots starts below it. The top bar starts to
 5. The tray needs icons. Tray apps bring their own. Two placeholder slots are drawn.
 6. Firefox uses a fox kit head. Resources is a bar chart. SSH is a server stack.
 7. Icon set drawn for Spots and the bar widgets. 24px grid, 1.75 line, one grey. SVGs are in `docs/mockups/icons/`. Synced into PLAN.md and waybar style.css.
+8. Thunderbird added next to Firefox. Envelope-style icon. Super+t.
 
 ## Open points
 
