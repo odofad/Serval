@@ -11,12 +11,17 @@ sudo apt install --no-install-recommends \
   pipewire \
   wireplumber \
   network-manager \
-  nmtui \
   wl-clipboard \
   firefox \
   mc \
   mesa-vulkan-drivers \
   wofi
+```
+
+Nexus (network TUI) is installed separately:
+```bash
+cargo install --locked --git https://github.com/CPT-Dawn/Nexus nexus
+# or follow their install docs for the user daemon
 ```
 
 Optional for Magvault proxy encode (until Vulkan video is ready):
