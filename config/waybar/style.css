@@ -7,14 +7,22 @@
 window#waybar {
     background: #2d2d2d;
     color: #ffffff;
+}
+
+window#waybar.left {
     border-right: 1px solid #444;
 }
 
+window#waybar.top {
+    border-bottom: 1px solid #444;
+}
+
 #workspaces button {
-    padding: 4px;
+    padding: 4px 8px;
     margin: 2px;
     background: transparent;
     color: #aaa;
+    border-radius: 4px;
 }
 
 #workspaces button.focused {
@@ -27,7 +35,11 @@ window#waybar {
 #custom-files,
 #custom-term,
 #custom-firefox,
-#custom-network {
+#custom-network,
+#custom-audio,
+#custom-photos,
+#custom-video,
+#custom-settings {
     padding: 6px;
     margin: 2px;
     background: #3a3a3a;
@@ -35,7 +47,9 @@ window#waybar {
 }
 
 #pulseaudio,
-#clock {
-    padding: 4px;
+#network,
+#clock,
+#tray {
+    padding: 4px 8px;
     margin: 2px;
 }
