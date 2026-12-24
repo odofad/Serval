@@ -48,7 +48,7 @@ bindsym $mod+5 workspace number 5
 # Launchers for the suite
 bindsym $mod+m exec $term -e magvault
 bindsym $mod+s exec $term -e stix
-bindsym $mod+n exec $term -e nmtui
+bindsym $mod+n exec $term -e nexus
 bindsym $mod+f exec firefox
 bindsym $mod+e exec $term -e mc
 
