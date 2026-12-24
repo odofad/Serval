@@ -12,11 +12,13 @@ Light desktop session for management machines and Magvault dedicated clients.
 ## Packaging
 
 - Everything goes through the package manager. No cargo install, no manual builds, no shortcuts on a production machine.
-- Primary: **apt** (Ubuntu packages + the odofad/stable PPA).
+- Primary: **apt** (Ubuntu packages + a self-hosted apt repository).
 - Optional fallback only if a tool cannot be packaged for apt: snap or flatpak.
 - Use Ubuntu packages wherever possible (sway, waybar, pipewire, wireplumber, network-manager, ffmpeg, rsync, sqlite, mesa-vulkan-drivers, etc.).
-- Package the suite tools (magvault, magplay, stix, and any Serval-specific helpers) in the existing **odofad/stable** PPA.
-- Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo, bottom, essh, alttab): fork them into the odofad org, test the source, then package the tested forks into the odofad/stable PPA.
+- Self-hosted apt repo (reprepro) replaces Launchpad. See `docs/apt-repo.md`.
+- Package the suite tools (magvault, magplay, stix, and any Serval-specific helpers) into the self-hosted repo.
+- Third-party Rust tools (Nexus, wiremix, sriv, notepad, rodeo, bottom, essh, alttab): fork them into the odofad org, test the source, then package the tested forks into the self-hosted repo.
+- `scripts/build-from-github.sh` builds a .deb from a GitHub repo (Rust projects, uses cargo-deb).
 
 ## Bars
 
@@ -138,8 +140,8 @@ Both install the same Serval packages. Power-profiles-daemon is enabled; further
 - Note the Vulkan video migration point.
 
 **Phase 3 – Packaging**
-- Fork the third-party tools, test the source, package the tested forks into odofad/stable.
-- Meta-package or install script that pulls Ubuntu packages + the odofad/stable PPA and installs the Serval configs.
+- Fork the third-party tools, test the source, package the tested forks into the self-hosted apt repo.
+- Meta-package or install script that pulls Ubuntu packages + the self-hosted repo and installs the Serval configs.
 - Keep it reversible.
 - Custom ISO with kernel choice (HWE vs generic).
 
@@ -151,6 +153,7 @@ Both install the same Serval packages. Power-profiles-daemon is enabled; further
 - 2026-12-24: Running-tool marker on Spots is suggested only: white left edge on a running tool, lighter fill on the focused one. Not yet confirmed.
 - 2026-12-24: ISO offers HWE/desktop kernel vs generic/server kernel at boot. HWE recommended for management and Magvault clients.
 - 2026-12-24: alttab locked in as the window switcher (MIT, pure Rust, no GTK).
+- 2026-12-24: Self-hosted apt repo (reprepro) replaces Launchpad. Build script in `scripts/build-from-github.sh`.
 
 ## Open decisions
 
