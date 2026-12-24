@@ -56,6 +56,12 @@ cp config/waybar/config ~/.config/waybar/
 cp config/waybar/style.css ~/.config/waybar/
 ```
 
+Install the manual so Super+? and the ? button can find it:
+```bash
+sudo mkdir -p /usr/share/doc/serval
+sudo cp docs/MANUAL.md /usr/share/doc/serval/
+```
+
 Start with `sway` from a TTY, or set up a display manager later if wanted.
 
 PipeWire starts from the Sway config. No Pulse compatibility layer.
