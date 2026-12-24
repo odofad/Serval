@@ -2,7 +2,7 @@
 
 Ubuntu Server 26.04 base.
 
-Use Ubuntu packages wherever possible. Suite tools (magvault, magplay, stix) come from the **odofad/stable** PPA.
+Use Ubuntu packages wherever possible. Suite tools (magvault, magplay, stix) and tested forks of third-party tools come from the **odofad/stable** PPA.
 
 ```bash
 sudo add-apt-repository ppa:odofad/stable
@@ -31,16 +31,10 @@ sudo apt install --no-install-recommends \
 From the PPA (once packaged):
 ```bash
 sudo apt install magvault magplay stix
+# + nexus wiremix sriv notepad rodeo (after forking and testing)
 ```
 
-Third-party Rust tools (cargo install for now):
-```bash
-cargo install --locked --git https://github.com/CPT-Dawn/Nexus nexus
-cargo install --locked --git https://github.com/tsowell/wiremix
-cargo install --locked --git https://github.com/dllu/sriv
-cargo install --locked --git https://github.com/MarketKernel/notepad
-cargo install --locked --git https://github.com/lordgreg/rodeo
-```
+Third-party tools are forked into the odofad org, the source is tested, then the tested forks are packaged into odofad/stable. No direct cargo install of upstream in production.
 
 MagPlay needs a thin wrapper so it can be launched with a file path like a normal player (to be added).
 
