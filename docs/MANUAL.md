@@ -65,6 +65,7 @@ You can also click the numbers on the top bar.
 | Super+o | SSH (essh) |
 | Super+, | Settings |
 | Super+f | Firefox |
+| Super+t | Thunderbird |
 | Super+e | File manager (rodeo) |
 
 ### Clipboard
@@ -91,6 +92,7 @@ You can also click the numbers on the top bar.
 - **wiremix** — audio mixer TUI
 - **Settings** — small TUI that lists config files; Enter opens the chosen one in notepad
 - **Firefox** — web UI access
+- **Thunderbird** — email client
 
 ## Settings
 
