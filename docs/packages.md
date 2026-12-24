@@ -31,6 +31,13 @@ wiremix (audio mixer):
 cargo install --locked --git https://github.com/tsowell/wiremix
 ```
 
+sriv (photo viewer):
+```bash
+cargo install --locked --git https://github.com/dllu/sriv
+```
+
+MagPlay is built and installed from its own repo. A thin wrapper script (or small binary) will be added so it can be launched with a file path like a normal player.
+
 Optional for Magvault proxy encode (until Vulkan video is ready):
 ```bash
 sudo apt install mesa-va-drivers
