@@ -52,6 +52,7 @@ bindsym $mod+n exec $term -e nexus
 bindsym $mod+a exec $term -e wiremix
 bindsym $mod+p exec magplay-wrapper
 bindsym $mod+i exec sriv
+bindsym $mod+comma exec settings
 bindsym $mod+f exec firefox
 bindsym $mod+e exec $term -e mc
 
