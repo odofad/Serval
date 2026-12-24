@@ -1,0 +1,115 @@
+# Serval Operational Manual
+
+Light desktop session for management machines and Magvault clients.
+
+## Starting Serval
+
+From a TTY:
+```bash
+sway
+```
+
+PipeWire, WirePlumber and the bars start automatically.
+
+## Bars
+
+- **Left dock (Spots)** — launchers for the tools.
+- **Top bar** — workspace tabs on the left, volume / network / tray / clock on the right.
+
+## Keyboard shortcuts
+
+Mod is Super (the Windows key).
+
+### Session
+| Shortcut | Action |
+|----------|--------|
+| Super+Return | Terminal (foot) |
+| Super+d | Application menu (wofi) |
+| Super+Shift+q | Close focused window |
+| Super+Shift+e | Exit Serval (asks for confirmation) |
+
+### Focus and move
+| Shortcut | Action |
+|----------|--------|
+| Super+h | Focus left |
+| Super+j | Focus down |
+| Super+k | Focus up |
+| Super+l | Focus right |
+| Super+Shift+h | Move window left |
+| Super+Shift+j | Move window down |
+| Super+Shift+k | Move window up |
+| Super+Shift+l | Move window right |
+
+### Workspaces
+| Shortcut | Action |
+|----------|--------|
+| Super+1 | Workspace 1 |
+| Super+2 | Workspace 2 |
+| Super+3 | Workspace 3 |
+| Super+4 | Workspace 4 |
+| Super+5 | Workspace 5 |
+
+You can also click the numbers on the top bar.
+
+### Tools
+| Shortcut | Action |
+|----------|--------|
+| Super+m | Magvault |
+| Super+s | Vitalstatistix |
+| Super+n | Network (Nexus) |
+| Super+a | Audio (wiremix) |
+| Super+p | Video (MagPlay) |
+| Super+i | Photos (sriv) |
+| Super+, | Settings |
+| Super+f | Firefox |
+| Super+e | File manager (mc) |
+
+### Clipboard
+| Shortcut | Action |
+|----------|--------|
+| Super+c | Copy (wl-copy) |
+| Super+v | Paste (wl-paste) |
+
+### Help
+| Shortcut | Action |
+|----------|--------|
+| Super+? | Open this manual |
+
+## Tools
+
+- **Magvault** — media pipeline TUI
+- **MagPlay** — video player (via wrapper)
+- **sriv** — photo viewer
+- **notepad** — text editor used by Settings
+- **Nexus** — network manager TUI
+- **wiremix** — audio mixer TUI
+- **Settings** — list of config files, opens the chosen one in notepad
+- **Firefox** — web UI access
+- **mc** — file manager (Midnight Commander)
+
+## Settings
+
+Settings shows the relevant config files. Double-click (or select and open) to edit them in notepad.
+
+Main configs live under `~/.config/sway/` and `~/.config/waybar/`.
+
+## Sound
+
+PipeWire + WirePlumber only. No PulseAudio compatibility layer.
+Use wiremix (Super+a) for full control.
+
+## Network
+
+Use Nexus (Super+n) to manage connections.
+
+## Clipboard
+
+Wayland native via wl-clipboard. Super+c / Super+v work in most places; some apps also support the normal Ctrl+c / Ctrl+v.
+
+## Remote
+
+Not yet locked in. Options under consideration: WireGuard + wayvnc or RustDesk.
+
+## Stopping
+
+Super+Shift+e (confirms) or switch to another TTY and kill the session.
