@@ -13,8 +13,9 @@ PipeWire, WirePlumber and the bars start automatically.
 
 ## Bars
 
-- **Left dock (Spots)** — launchers for the tools.
-- **Top bar** — workspace tabs on the left, volume / network / tray / clock on the right.
+- **Left dock (Spots)** — icon launchers for the tools. Starts below the top-left corner.
+- **Top bar** — workspace tabs on the left, volume / network / tray / clock on the right. Starts to the right of the top-left corner.
+- Icons live in `~/.config/waybar/icons/` (from `docs/mockups/icons/`).
 
 ## Keyboard shortcuts
 
@@ -88,12 +89,12 @@ You can also click the numbers on the top bar.
 - **essh** — SSH workspace with persistent tmux sessions (Rust, MIT)
 - **Nexus** — network manager TUI
 - **wiremix** — audio mixer TUI
-- **Settings** — list of config files, opens the chosen one in notepad
+- **Settings** — small TUI that lists config files; Enter opens the chosen one in notepad
 - **Firefox** — web UI access
 
 ## Settings
 
-Settings shows the relevant config files. Double-click (or select and open) to edit them in notepad.
+Settings is a small TUI that shows the relevant config files. Select one and press Enter to open it in notepad.
 
 Main configs live under `~/.config/sway/` and `~/.config/waybar/`.
 
