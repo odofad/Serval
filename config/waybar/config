@@ -11,6 +11,7 @@
             "custom/files",
             "custom/term",
             "custom/firefox",
+            "custom/thunderbird",
             "custom/network",
             "custom/audio",
             "custom/photos",
@@ -44,6 +45,11 @@
             "format": "",
             "tooltip": "Firefox",
             "on-click": "firefox"
+        },
+        "custom/thunderbird": {
+            "format": "",
+            "tooltip": "Thunderbird",
+            "on-click": "thunderbird"
         },
         "custom/network": {
             "format": "",
