@@ -16,6 +16,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 | Compositor | Sway | Wayland only. No XWayland unless forced later. |
 | Dock / sidebar | Spots (waybar) | The dock is called Spots. Styled to cover basic Ubuntu dock workflow. Launchers for tools. |
 | Sound | PipeWire + WirePlumber | Native only. No pipewire-pulse. |
+| Audio mixer | wiremix | Rust TUI mixer for PipeWire. Volumes, routing, devices. Apache-2.0/MIT. https://github.com/tsowell/wiremix |
 | Video playback | Vulkan / wgpu | MagPlay already on this path. |
 | Proxy encode | VA-API for now | Keep until Vulkan video encode is stable and reliable on the AMD cards. Then migrate and drop VA-API. |
 | Network | Nexus | Rust TUI for NetworkManager. Keyboard-first, D-Bus direct, Wayland-friendly. https://github.com/CPT-Dawn/Nexus |
@@ -32,6 +33,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Firefox (for web UIs)
 - File manager
 - Nexus
+- wiremix
 
 ## Phases
 
@@ -40,7 +42,7 @@ Light desktop session for management machines and Magvault dedicated clients.
 - Sway config that starts a usable session.
 - Spots (waybar) config with basic sidebar look and launchers.
 - PipeWire working for sound.
-- Nexus available.
+- Nexus and wiremix available.
 - Clipboard working.
 
 **Phase 1 – File manager and polish**
