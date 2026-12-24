@@ -2,7 +2,10 @@
 
 Ubuntu Server 26.04 base.
 
+Use Ubuntu packages wherever possible. Suite tools (magvault, magplay, stix) come from the **odofad/stable** PPA.
+
 ```bash
+sudo add-apt-repository ppa:odofad/stable
 sudo apt update
 sudo apt install --no-install-recommends \
   sway \
@@ -10,42 +13,36 @@ sudo apt install --no-install-recommends \
   foot \
   pipewire \
   wireplumber \
+  pipewire-alsa \
   network-manager \
   wl-clipboard \
   firefox \
   mesa-vulkan-drivers \
   wofi \
-  libpipewire-0.3-dev \
+  rsync \
+  ffmpeg \
+  ffprobe \
+  libsqlite3-dev \
+  openssh-client \
+  sudo \
   pkg-config
 ```
 
-Nexus (network TUI):
+From the PPA (once packaged):
+```bash
+sudo apt install magvault magplay stix
+```
+
+Third-party Rust tools (cargo install for now):
 ```bash
 cargo install --locked --git https://github.com/CPT-Dawn/Nexus nexus
-# or follow their install docs for the user daemon
-```
-
-wiremix (audio mixer):
-```bash
 cargo install --locked --git https://github.com/tsowell/wiremix
-```
-
-sriv (photo viewer):
-```bash
 cargo install --locked --git https://github.com/dllu/sriv
-```
-
-notepad (text editor for configs):
-```bash
 cargo install --locked --git https://github.com/MarketKernel/notepad
-```
-
-rodeo (file manager):
-```bash
 cargo install --locked --git https://github.com/lordgreg/rodeo
 ```
 
-MagPlay is built and installed from its own repo. A thin wrapper script (or small binary) will be added so it can be launched with a file path like a normal player.
+MagPlay needs a thin wrapper so it can be launched with a file path like a normal player (to be added).
 
 Optional for Magvault proxy encode (until Vulkan video is ready):
 ```bash
