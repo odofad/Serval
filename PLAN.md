@@ -148,31 +148,44 @@ A small TUI with tick boxes. Opens in a terminal at the first login. Can be run 
 
 ## Phases
 
-**Phase 0 – Skeleton**
-- Minimal package list.
-- Sway config that starts a usable session.
-- Spots (waybar left) + top bar (workspaces, clock, widgets) with icons.
-- PipeWire working for sound.
-- Nexus, wiremix, swayimg, notepad, rodeo, bottom, essh, and alttab available.
+In build order. Each phase needs the one before it.
+
+**Phase 1 – Base desktop** (configs done, real-machine test open)
+- Done: Sway, Spots, top bar, icons, shortcuts, copy and paste, volume widget, screen lock, photo viewer, package list.
+- Test on a real machine: display, two monitors, sound, Wi-Fi, lock and unlock, sleep.
+- Find out if Firefox and Thunderbird need pipewire-pulse.
+
+**Phase 2 – Safe installer files**
+- Remove the two old autoinstall files. They can erase the largest disk without asking and carry a public password hash.
+
+**Phase 3 – Serval packages**
+- `serval-session`: the configs, icons and manual, in system folders.
+- `serval-desktop`: pulls in the Ubuntu packages and `serval-session`. Removing both undoes the install.
+- Login screen (greetd + tuigreet).
+
+**Phase 4 – Apt repo**
+- Set up the self-hosted repo, signed, with source packages.
+- Suite first: Magvault, MagPlay, Vitalstatistix.
+
+**Phase 5 – Other tools**
+- Fork, test and package Nexus, wiremix, rodeo, notepad, bottom, essh and `serval-alttab`.
+- Nexus needs Ubuntu's `rustc-1.97` to build, and our package must add its systemd files.
+- Alt+Tab key, once `serval-alttab` is packaged.
+
+**Phase 6 – Serval's own tools**
 - MagPlay wrapper for direct open.
 - Settings TUI that opens configs in notepad.
-- Clipboard working.
 
-**Phase 1 – Polish**
-- Keybinds for common tasks.
-- Basic theming so it doesn’t look raw.
+**Phase 7 – Setup and ISO**
+- `serval-setup`: roles and programs.
+- The ISO: interactive, offline, one kernel.
+
+**Phase 8 – Polish and remote**
+- Theme for foot, notepad and the exit bar.
 - Confirm or drop the running-tool marker on Spots.
-
-**Phase 2 – Remote and encode path**
 - Remote desktop method locked in and tested.
 - Document VA-API packages needed for Magvault encode. Package: `mesa-va-drivers`.
 - Note the Vulkan video migration point.
-
-**Phase 3 – Packaging**
-- Fork the third-party tools, test the source, package the tested forks into the self-hosted apt repo.
-- Meta-package or install script that pulls Ubuntu packages + the self-hosted repo and installs the Serval configs.
-- Keep it reversible.
-- serval-setup, then the ISO (interactive, offline, one kernel).
 
 ## Decisions
 
