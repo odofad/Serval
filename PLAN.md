@@ -66,7 +66,7 @@ Two waybar instances. Both are always visible. Dark, minimal. Spots and bar widg
 
 - Both bars start with `exec waybar` in the Sway config. A `bar` block as well would draw them twice.
 - No XWayland. The volume module uses the PipeWire path, never the Pulse shim.
-- Theming stays minimal until Phase 1. Dark background, light text, clear active workspace.
+- Theming stays minimal until Phase 8. Dark background, light text, clear active workspace.
 - Keyboard remains the primary way to launch tools. The dock is the mouse fallback.
 - Running-tool marker on Spots (white left edge + lighter fill when focused) is suggested only, not yet confirmed.
 
